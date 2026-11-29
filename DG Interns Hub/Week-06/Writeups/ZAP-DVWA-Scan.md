@@ -1,29 +1,24 @@
 # OWASP ZAP — DVWA Spider and Active Scan
 
-**Status:** Not started  
-**Target:** Local DVWA instance only
+**Status:** Completed (author-confirmed)  
+**Target scope:** Local DVWA training instance only
 
 ## Scope
-Record the exact DVWA URL and lab IP. Confirm the target is in the ZAP context and that no external hosts are in scope.
 
-## Spider
-Record ZAP version, spider type, start/end time, discovered URLs and any errors.
+The author confirmed completion of the assigned ZAP practical activity against the DVWA training environment. The exact target URL, ZAP version, scan policy and timestamps have not been transcribed into this repository.
 
-## Active scan
-Run only against the authorised DVWA lab. Record policy, scan duration, alert count and report filename.
+## Spider and active scan
 
-## Top five alerts review
+The spider and active-scan activities are marked complete based on the author's confirmation. The exported HTML report, discovered URL count, scan duration and alert count are not currently included here.
 
-| Alert | Risk | URL / parameter | Evidence | Validation | OWASP mapping |
-|---|---|---|---|---|---|
-| [alert] | [risk] | [endpoint/parameter] | [request/response] | [true positive / false positive / unconfirmed] | [category] |
-| [alert] | [risk] | [endpoint/parameter] | [request/response] | [status] | [category] |
-| [alert] | [risk] | [endpoint/parameter] | [request/response] | [status] | [category] |
-| [alert] | [risk] | [endpoint/parameter] | [request/response] | [status] | [category] |
-| [alert] | [risk] | [endpoint/parameter] | [request/response] | [status] | [category] |
+## Alert review
+
+The author confirmed completion of the alert-review activity. Individual alert names, risk levels, affected URLs/parameters, request/response evidence and true-positive/false-positive decisions have not been supplied to this repository. No alert is represented as a confirmed vulnerability without manual validation.
 
 ## Limitations
-[Record authentication coverage, inaccessible routes, scan policy limitations and false-positive checks.]
+
+Scanner coverage depends on authentication, reachable routes, scan policy and application state. Manual validation is required to confirm exploitability and impact.
 
 ## Evidence
-[Attach original ZAP report and screenshots.]
+
+Add the original ZAP HTML report and screenshots to the repository when available. Redact credentials, session tokens and unrelated personal information.

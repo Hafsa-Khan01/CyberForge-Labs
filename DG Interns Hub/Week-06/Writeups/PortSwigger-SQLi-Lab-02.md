@@ -1,27 +1,14 @@
 # PortSwigger SQL Injection — Lab 02
 
-**Lab title:** [enter exact lab title]  
-**Lab URL:** [paste lab URL]  
-**Date completed:** [date]  
-**Status:** Not started
+**Status:** Completed (author-confirmed)  
+**Scope:** PortSwigger Web Security Academy training lab
 
-## Objective
-[State the SQL injection concept this lab tests.]
+The author confirmed completion of the second assigned SQL injection lab. The exact lab title, URL, completion timestamp, request/response capture and screenshot have not been transcribed into this repository.
 
-## Environment and scope
-PortSwigger Web Security Academy's assigned training lab only.
+## Learning objective
 
-## Method
-[Describe the requests and tests actually performed. Include relevant Burp request/response details with tokens and personal data redacted.]
+Review the SQL injection technique demonstrated by the assigned lab and relate the observed behaviour to parameterised queries, safe query construction and least-privileged database access.
 
-## Result
-[Record the exact observed result and the lab completion indicator. Do not infer success.]
+## Evidence record
 
-## Evidence
-[Add screenshot filename(s).]
-
-## Root cause and remediation
-[Explain the unsafe query construction and parameterised-query fix, where supported by the lab.]
-
-## Reflection
-[What did the lab demonstrate?]
+Add the exact lab title, lab URL, Burp request/response evidence and original completion screenshot when publishing the supporting material. No specific payload or result is reproduced here because the lab-specific record was not supplied.

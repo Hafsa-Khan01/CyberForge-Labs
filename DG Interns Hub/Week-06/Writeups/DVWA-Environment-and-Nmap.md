@@ -1,30 +1,33 @@
 # DVWA and Metasploitable 2 — Lab Setup and Service Discovery
 
-**Status:** Not started
+**Status:** Completed (author-confirmed)  
+**Hypervisor:** VMware Workstation  
+**Attacker environment:** Kali Linux
 
 ## Environment
-- Hypervisor: [VirtualBox / VMware]
-- Kali VM: [version and host-only IP]
-- DVWA VM: [image/version and host-only IP]
-- Metasploitable 2 VM: [host-only IP]
-- Host-only network/subnet: [value]
 
-## Isolation checks
-[Record adapter mode for each VM and confirm vulnerable VMs have no bridged/public interface.]
+The author confirmed completion of the Week 06 practical lab activities using VMware and a running Kali Linux VM. DVWA and Metasploitable 2 were part of the assigned lab scope.
 
-## Nmap
-Command used:
+The exact VM versions, host-only subnet, target IP addresses and interface details have not been supplied in this repository and are therefore not reproduced here.
+
+## Isolation
+
+Keep the vulnerable training VMs on a VMware Host-only network. Do not use Bridged networking or expose DVWA/Metasploitable 2 to the public internet. Confirm each VM's adapter configuration before running any scan.
+
+## Nmap service discovery
+
+The assigned service/version discovery command is:
+
 ```bash
 nmap -sV <lab-target>
 ```
 
-Record the exact command, target IP, date/time, discovered ports/services and output file. Do not include guessed addresses or ports.
+The author confirmed completion of the scan activity. The exact target address, discovered services, command output and output filename have not been added to this repository.
 
 ## DVWA
-Record setup page access, database configuration outcome and selected security level.
+
+The author confirmed completion of the DVWA practical activity. The exact setup result and selected DVWA security level have not been transcribed here.
 
 ## Evidence
-[Add original screenshots of VM network settings, DVWA setup and scan output.]
 
-## Notes
-[Record connectivity issues and how they were resolved.]
+Add the original VMware network settings, DVWA setup/security-level screenshot and Nmap output to the Evidence folder when publishing the supporting material. Do not substitute illustrative images for actual lab evidence.

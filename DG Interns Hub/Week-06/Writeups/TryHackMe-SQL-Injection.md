@@ -1,23 +1,14 @@
 # TryHackMe — SQL Injection
 
 **Room:** https://tryhackme.com/room/sqlinjectionlm  
-**Access:** Check the room while signed in; do not assume availability from the room listing alone.  
-**Status:** Not started
+**Status:** Completed (author-confirmed)
 
-## Objective
-Understand SQL injection, database basics, detection, exploitation in the training environment and prevention.
+The author confirmed completion of the assigned SQL Injection room. The task-by-task answers, room progress screenshot and exact practical notes have not been transcribed into this repository.
 
-## Tasks and notes
-[Record task names and answers in your own words after completing them.]
+## Learning coverage
 
-## Practical work
-[Describe only the actions actually performed in the room.]
+The room supports study of SQL injection concepts, database query behaviour, practical testing in a controlled training environment and defensive remediation.
 
-## Result
-[Record room progress/completion state visible in the account.]
+## Evidence record
 
-## Evidence
-[Add original screenshots.]
-
-## Reflection
-[Summarise the most useful lesson and the corresponding defensive control.]
+Add original room progress screenshots and concise notes in the author's own words when publishing the supporting material. Do not infer a completion percentage or task result that is not visible in the account.

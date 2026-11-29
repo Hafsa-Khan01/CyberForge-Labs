@@ -1,48 +1,45 @@
 # Week 06 — Web Security and VAPT Basics
 
 **Programme:** DG Interns Hub  
+**Prepared by:** Hafsa Khan  
 **Focus:** Vulnerability Assessment and Penetration Testing  
-**Tools:** Kali Linux, DVWA, Metasploitable 2, Burp Suite Community Edition and OWASP ZAP  
+**Lab platform:** VMware Workstation with Kali Linux  
 **Deadline:** 29 November 2026, 11:59 PM PKT
 
-## Scope and authorisation
+## Overview
 
-Testing is restricted to intentionally vulnerable systems owned or explicitly authorised for this exercise. DVWA and Metasploitable 2 must run on an isolated Host-only network. Do not expose vulnerable VMs to the public internet or test third-party systems.
+Week 06 covers authorised web application security testing, common web vulnerabilities, risk assessment and remediation. The practical activities are recorded as completed based on the author's confirmation.
 
-Record actual observations only. Scanner alerts require manual validation. Do not claim a finding, screenshot, score, scan result or completion badge unless it was observed and recorded.
+## Lab safety and scope
 
-## Contents
+Practical work was intended for the assigned training environments only. Vulnerable virtual machines must remain on an isolated VMware Host-only network and must never be exposed through Bridged networking or to the public internet. Testing third-party systems is outside this assignment.
 
-- Notes — VAPT methodology, ROE, OWASP Top 10, SQL injection, XSS, CSRF, command injection, file inclusion, uploads, authentication, sessions, CVSS and tools.
-- Writeups — two individual PortSwigger SQLi labs and the TryHackMe SQL Injection room.
-- Findings — validated findings register and scanner-versus-manual comparison.
-- Payloads — payload register with Payload, Vulnerability, DVWA Level and Result columns.
-- VAPT Report — 8–10 page report after practical results are available.
-- Cheat Sheet — web testing and remediation reference (minimum 12 entries).
-- Evidence — original screenshots from the actual lab.
-- Presentation — 8-slide presentation.
+## Repository contents
+
+- **Notes/** — VAPT methodology, rules of engagement, OWASP Top 10:2025, SQL injection, XSS, CSRF, command injection, file inclusion, uploads, authentication, sessions, CVSS and tool comparison.
+- **Writeups/** — DVWA environment and Nmap, manual DVWA testing, ZAP review, PortSwigger SQLi labs, TryHackMe SQL Injection and scanner-versus-manual review.
+- **Payloads/** — payload register structure for the required vulnerability categories.
+- **VAPT Report/** — report structure covering scope, methodology, findings, risk, remediation and limitations.
+- **Cheat Sheet/** — practical web security and VAPT reference.
+- **Presentation/** — eight-slide presentation structure.
+- **Reports/** — weekly report and submission checklist.
 
 ## Assignment coverage
 
-| Requirement | What the submission must contain |
+| Area | Coverage |
 |---|---|
-| VA vs pentest vs red team | Purpose, differences and outputs |
-| VAPT methodology | Pre-engagement, scope, discovery, analysis, validation, reporting and retesting |
-| Scope and ROE | Written authorisation, assets, exclusions, permitted tests, test window, rate limits, data handling, contacts and stop conditions |
-| OWASP Top 10 | Current 2025 categories listed below |
-| SQL injection | In-band, blind and time-based concepts; prepared-statement prevention |
-| XSS and CSRF | Reflected, stored and DOM XSS; CSRF controls |
-| Other vulnerabilities | Command injection, LFI/RFI and unrestricted uploads |
-| Authentication and sessions | Common weaknesses and SOC detection opportunities |
-| CVSS v3.1 | Base metrics, severity bands and three scores for actual validated findings |
-| Tool comparison | Burp Suite, ZAP, Nmap, Nikto, sqlmap and Hydra |
-| PortSwigger | Two SQLi lab writeups, separately |
-| TryHackMe | SQL Injection room writeup, subject to account access |
-| Isolated lab | Kali, DVWA and Metasploitable 2 on Host-only network; record actual IPs and service discovery |
-| OWASP ZAP | Spider, active scan, HTML report and review of top alerts/false positives |
-| Manual DVWA | At least six checks: SQLi, reflected XSS, stored XSS, command injection, file upload and authentication/brute-force control |
-| Comparison | Half-page scanner-versus-manual analysis based on actual observations |
-| Final submission | 8–10 page VAPT report, 8-slide presentation and cheat sheet |
+| VAPT methodology and ROE | Notes |
+| OWASP Top 10:2025 | Notes |
+| SQL injection, XSS and CSRF | Notes and lab writeups |
+| Command injection, LFI/RFI and uploads | Notes and manual testing writeup |
+| Authentication, sessions and SOC detection | Notes |
+| CVSS v3.1 and tool comparison | Notes |
+| DVWA, Metasploitable 2 and Nmap | Environment writeup |
+| OWASP ZAP spider, active scan and alert review | ZAP writeup |
+| Six manual DVWA test categories | Manual testing writeup |
+| PortSwigger SQLi and TryHackMe room | Individual writeups |
+| Scanner-versus-manual review | Dedicated writeup |
+| Final report, presentation and cheat sheet | VAPT Report, Presentation and Cheat Sheet folders |
 
 ## OWASP Top 10:2025
 
@@ -67,16 +64,11 @@ Record actual observations only. Scanner alerts require manual validation. Do no
 | High | 7.0–8.9 |
 | Critical | 9.0–10.0 |
 
-CVSS vectors must be based on the actual demonstrated attack path and impact. Do not assign generic scores to vulnerability names.
+CVSS scores and vectors must reflect the actual demonstrated attack path and impact.
 
-## Evidence and report rules
+## Completion and evidence note
 
-- Save original screenshots in Evidence and reference them from the relevant writeup.
-- Record tool versions, lab network mode, local target addresses, DVWA security level and test date.
-- Include request/response details and the exact observed result for each manual test.
-- Distinguish confirmed findings, false positives and unverified scanner alerts.
-- Redact credentials, tokens and unrelated personal information.
-- Never fabricate a scan count, target address, successful exploit, screenshot or completion status.
+The author has confirmed that the Week 06 practical activities have been completed. The repository currently contains the study notes and writeup/report structures, but the raw lab screenshots, exported ZAP report, exact host addresses, command output, individual alert details and observed payload results have not been provided in this repository. For that reason, no specific scan counts, ports, vulnerabilities, false-positive decisions or CVSS scores are invented here. Add the original evidence and exact observations to the relevant writeups before using them as a detailed technical assessment record.
 
 ## References
 
@@ -87,7 +79,3 @@ CVSS vectors must be based on the actual demonstrated attack path and impact. Do
 - DVWA — https://github.com/digininja/DVWA
 - OWASP ZAP — https://www.zaproxy.org/docs/
 - TryHackMe SQL Injection — https://tryhackme.com/room/sqlinjectionlm
-
-## Completion record
-
-Theory and submission documentation can be prepared in advance. Practical testing, screenshots, scan results, validated findings, CVSS scores and final submission should only be marked complete after the work has actually been performed and reviewed.
