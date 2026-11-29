@@ -22,6 +22,7 @@ Practical work was intended for the assigned training environments only. Vulnera
 - **VAPT Report/** — report structure covering scope, methodology, findings, risk, remediation and limitations.
 - **Cheat Sheet/** — practical web security and VAPT reference.
 - **Presentation/** — eight-slide presentation structure.
+- **Evidence/** — original practical screenshots (image files pending upload).
 - **Reports/** — weekly report and submission checklist.
 
 ## Assignment coverage
@@ -68,7 +69,7 @@ CVSS scores and vectors must reflect the actual demonstrated attack path and imp
 
 ## Completion and evidence note
 
-The author has confirmed that the Week 06 practical activities have been completed. The repository currently contains the study notes and writeup/report structures, but the raw lab screenshots, exported ZAP report, exact host addresses, command output, individual alert details and observed payload results have not been provided in this repository. For that reason, no specific scan counts, ports, vulnerabilities, false-positive decisions or CVSS scores are invented here. Add the original evidence and exact observations to the relevant writeups before using them as a detailed technical assessment record.
+The author has confirmed that the Week 06 practical activities have been completed. The practical screenshots have been collected separately and filtered to exclude unrelated third-party target captures; the image files still need to be uploaded into **Evidence/**. Exported ZAP reports, exact host addresses, command output, individual alert details and validated payload results are not currently recorded in this repository. No scan counts, ports, vulnerabilities, false-positive decisions or CVSS scores are invented. Add the original evidence and exact observations to the relevant writeups before using them as a detailed technical assessment record.
 
 ## References
 
