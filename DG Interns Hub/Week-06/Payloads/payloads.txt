@@ -1,0 +1,7 @@
+Payload | Vulnerability | DVWA Level | Result
+[record exact lab input] | SQL Injection | [level] | [observed result]
+[record exact lab input] | Reflected XSS | [level] | [observed result]
+[record exact lab input] | Stored XSS | [level] | [observed result]
+[record exact lab input] | Command Injection | [level] | [observed result]
+[record exact lab input] | File Upload | [level] | [observed result]
+[record exact lab input] | Brute Force | [level] | [observed result]
