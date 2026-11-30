@@ -23,7 +23,7 @@ Optimised the portfolio and compared Lighthouse measurements before and after th
 
 Reviewed the portfolio website for hosting, HTTPS, backup, analytics, SEO, contact links, mobile usability and performance.
 
-**Report:** [Task 02 — Website Launch Checklist](Task-02/Task-02-Website-Launch-Checklist.md)  
+**Report:** [PDF Report](Task-02/Task-02-Website-Launch-Checklist.pdf) · [Markdown Report](Task-02/Task-02-Website-Launch-Checklist.md)  
 **Evidence:** [Task 02 Evidence](Task-02/Evidence/)
 
 ## Task 03
