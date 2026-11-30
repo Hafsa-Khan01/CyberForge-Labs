@@ -45,39 +45,44 @@ The changes were delivered in two merged pull requests:
 - [PR #5 — Lighthouse optimisation](https://github.com/Hafsa-Khan01/my-portfolio/pull/5)
 - [PR #6 — Rendering pass](https://github.com/Hafsa-Khan01/my-portfolio/pull/6)
 
-## Follow-up audit attempts — 30 November 2026
+## After measurement — 30 November 2026, 11:37 PM (GMT+5)
 
-Two later audit attempts did not produce a valid after-score:
+A successful Lighthouse run on the live portfolio reported the following:
 
-- One run reported Performance 28, FCP 3.7 s, LCP 9.1 s, TBT 4,460 ms, CLS 0 and Speed Index 39.6 s. Lighthouse explicitly warned that Chrome extensions affected the run. The trace showed VeePN extension activity and approximately 3.16 seconds of Google Tag Manager CPU time.
-- A subsequent run ended with NO_FCP (The page did not paint any content). All metrics and audit checks returned errors, so it cannot be used as a performance result.
+| Audit | Baseline | After |
+|---|---:|---:|
+| Performance | 37 | **94** |
+| Accessibility | 100 | 100 |
+| Best Practices | 96 | 96 |
+| SEO | 100 | 100 |
+| First Contentful Paint | 3.7 s | **2.5 s** |
+| Largest Contentful Paint | 6.8 s | **2.6 s** |
+| Total Blocking Time | 1,110 ms | **30 ms** |
+| Cumulative Layout Shift | 0 | 0 |
+| Speed Index | 14.1 s | **2.5 s** |
 
-These attempts are retained as diagnostic observations only. They are not treated as valid after measurements.
+**Performance increased by 57 points** compared with the recorded baseline. FCP decreased by 1.2 s, LCP by 4.2 s, TBT by 1,080 ms, and Speed Index by 11.6 s. CLS remained at zero.
 
-## Current assessment
+Test profile: Lighthouse 13.5.0, Chromium 158.0.0.0, Moto G Power emulation, Mobile, Slow 4G throttling, single-page session, initial page load.
 
-The source-level optimisation changes are deployed on the public website. A valid, extension-free after-audit using the same mobile profile and throttling as the baseline is still required before claiming a verified score improvement.
+### Remaining diagnostics
 
-The following areas remain worth reviewing after a clean run:
+The after-audit still reported 3.3 s of main-thread work, one back/forward cache failure reason, and eight long main-thread tasks. These are follow-up opportunities and do not negate the measured score. Best Practices remained at 96; Lighthouse reported browser console errors and additional security-header / isolation checks to review. Accessibility remained 100, with ten manual checks listed by Lighthouse.
 
-- Third-party analytics CPU time.
-- Main-thread style and layout work.
-- External background image delivery.
-- Long tasks attributable to first-party page rendering.
-
-## Reproducible validation procedure
-
-1. Open a fresh Chrome Incognito window with extensions disabled.
-2. Open the website and allow it to finish loading.
-3. Keep the browser window in the foreground throughout the audit.
-4. Open DevTools → Lighthouse.
-5. Select Mobile and Performance, then run the initial page-load audit.
-6. Save the complete report and record Performance, FCP, LCP, TBT, CLS and Speed Index.
-7. Compare the result against the baseline table above. Use the same Lighthouse version, device emulation and throttling where possible.
+Earlier attempts on 30 November were not used as the after measurement: one was affected by a Chrome extension warning, and another ended with NO_FCP. The successful 11:37 PM report is the after result recorded above.
 
 ## Evidence
 
-Add the genuine Lighthouse screenshots to this folder after obtaining a successful clean after-audit. Do not use the extension-affected or NO_FCP reports as proof of an improved score.
+The Lighthouse result was supplied as the captured report text. Save the full Lighthouse report or genuine screenshots alongside this document when available; no screenshot file is represented as attached evidence in this commit.
+
+## Reproducible validation procedure
+
+1. Open the live portfolio in Chrome.
+2. Open DevTools → Lighthouse.
+3. Select Mobile and Performance, then run the initial page-load audit.
+4. Keep the browser foregrounded and avoid extensions that interfere with the run.
+5. Record Performance, FCP, LCP, TBT, CLS and Speed Index.
+6. Compare against the baseline table above using the same Lighthouse version, device emulation and throttling where possible.
 
 ---
 
