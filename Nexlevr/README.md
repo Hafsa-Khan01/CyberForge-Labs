@@ -24,9 +24,9 @@ Tested a personal portfolio website, Wikipedia, and Shopify with Google PageSpee
 ### Task 01 — Optimise Your Own Site
 Optimised the portfolio and compared Lighthouse measurements before and after the changes. Performance increased from 37 to 94; TBT decreased from 1,110 ms to 30 ms, and LCP decreased from 6.8 s to 2.6 s.
 
-**Report:** [Task 01 optimisation report](Cloud-Security/Intermediate/Task-01-Optimise-Your-Own-Site/Task-01-Optimise-Your-Own-Site.md)
+**Report:** [Task 01 optimisation report](Cloud-Security/Intermediate/Task-01/Task-01-Optimise-Your-Own-Site.md)
 
-The report includes the test profile, metric comparison, deployed code changes, and remaining diagnostics.
+Evidence is stored in [Task 01 / Evidence](Cloud-Security/Intermediate/Task-01/Evidence/).
 
 ## Repository Structure
 
@@ -40,9 +40,12 @@ Nexlevr/
     │       ├── Hafsa_Khan_Nexlevr_Cloud_Hosting_Explained_Task_02.pdf
     │       └── Hafsa_Khan_Nexlevr_Website_Performance_Analysis_Task_03.pdf
     └── Intermediate/
-        └── Task-01-Optimise-Your-Own-Site/
-            ├── README.md
-            └── Task-01-Optimise-Your-Own-Site.md
+        ├── Task-01/
+        │   ├── README.md
+        │   ├── Task-01-Optimise-Your-Own-Site.md
+        │   └── Evidence/
+        ├── Task-02/
+        └── Task-03/
 ```
 
 ---
