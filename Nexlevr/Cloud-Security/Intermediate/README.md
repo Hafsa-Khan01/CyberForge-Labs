@@ -16,13 +16,15 @@ Optimised the portfolio and compared Lighthouse measurements before and after th
 | CLS | 0 | 0 |
 | Speed Index | 14.1 s | **2.5 s** |
 
-**Report:** [Task 01 — Optimise Your Own Site](Task-01/Task-01-Optimise-Your-Own-Site.md)
-
+**Report:** [Task 01 — Optimise Your Own Site](Task-01/Task-01-Optimise-Your-Own-Site.md)  
 **Evidence:** [Task 01 Evidence](Task-01/Evidence/)
 
-## Task 02
+## Task 02 — Website Launch Checklist
 
-**Report:** To be added.
+Reviewed the portfolio website for hosting, HTTPS, backup, analytics, SEO, contact links, mobile usability and performance.
+
+**Report:** [Task 02 — Website Launch Checklist](Task-02/Task-02-Website-Launch-Checklist.md)  
+**Evidence:** [Task 02 Evidence](Task-02/Evidence/)
 
 ## Task 03
 
