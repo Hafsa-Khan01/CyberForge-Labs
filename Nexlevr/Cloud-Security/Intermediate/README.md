@@ -2,7 +2,7 @@
 
 ## Task 01 — Optimise Your Own Site
 
-Optimised the portfolio and compared Lighthouse measurements before and after the changes.
+Improved the portfolio's loading behaviour and compared Lighthouse results before and after optimisation.
 
 | Metric | Before | After |
 |---|---:|---:|
@@ -21,11 +21,11 @@ Optimised the portfolio and compared Lighthouse measurements before and after th
 
 ## Task 02 — Website Launch Checklist
 
-Reviewed the portfolio website for hosting, HTTPS, backup, analytics, SEO, contact links, mobile usability and performance.
+Reviewed the live portfolio's hosting, HTTPS, local backup, Analytics, SEO, contact links, mobile navigation and Lighthouse results. The default GitHub Pages domain is retained; no custom domain is required.
 
-**Report:** [PDF Report](Task-02/Task-02-Website-Launch-Checklist.pdf) · [Markdown Report](Task-02/Task-02-Website-Launch-Checklist.md)  
+**Report:** [Task 02 — Website Launch Checklist](Task-02/Task-02-Website-Launch-Checklist.md)  
 **Evidence:** [Task 02 Evidence](Task-02/Evidence/)
 
 ## Task 03
 
-**Report:** To be added.
+Report and evidence will be added after the task is completed.
