@@ -61,7 +61,13 @@ The portfolio is live on GitHub Pages, uses HTTPS, has SEO metadata, and is rece
 
 ## Evidence
 
-Place genuine screenshots of the GitHub Pages settings, Analytics Realtime report, mobile navigation and Lighthouse result in the adjacent Evidence folder. This report does not claim that screenshots have been uploaded where they have not been supplied.
+The following screenshots are included in the `Evidence` folder:
+
+1. [Lighthouse Mobile Performance](Evidence/01-Lighthouse-Mobile-Performance.jpg)
+2. [Portfolio Contact Section](Evidence/02-Portfolio-Contact-Section.jpg)
+3. [Google Analytics Overview](Evidence/03-Google-Analytics-Overview.jpg)
+4. [Mobile Responsive Navigation](Evidence/04-Mobile-Responsive-Navigation.jpg)
+5. [GitHub Pages Deployment Settings](Evidence/05-GitHub-Pages-Deployment-Settings.jpg)
 
 ---
 
