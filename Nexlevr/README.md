@@ -22,11 +22,11 @@ Tested a personal portfolio website, Wikipedia, and Shopify with Google PageSpee
 ## Intermediate Track
 
 ### Task 01 — Optimise Your Own Site
-Reviewed Lighthouse diagnostics and documented the portfolio optimisations already deployed, the baseline measurements, and the follow-up audit attempts.
+Optimised the portfolio and compared Lighthouse measurements before and after the changes. Performance increased from 37 to 94; TBT decreased from 1,110 ms to 30 ms, and LCP decreased from 6.8 s to 2.6 s.
 
 **Report:** [Task 01 optimisation report](Cloud-Security/Intermediate/Task-01-Optimise-Your-Own-Site/Task-01-Optimise-Your-Own-Site.md)
 
-A successful clean after-audit is still needed to verify the before-and-after performance result.
+The report includes the test profile, metric comparison, deployed code changes, and remaining diagnostics.
 
 ## Repository Structure
 
