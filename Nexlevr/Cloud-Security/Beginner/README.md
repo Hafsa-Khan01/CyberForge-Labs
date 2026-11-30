@@ -28,6 +28,8 @@ Cloud hosting provides computing resources such as storage, processing power, an
 
 There is no single hosting model that suits every project. The right choice depends on cost, scalability, performance needs, technical control, maintenance responsibilities, and the expected growth of the website or business.
 
+**Report:** [Task 02 — Cloud Hosting Explained (PDF)](Reports/Hafsa_Khan_Nexlevr_Cloud_Hosting_Explained_Task02.pdf)
+
 ## Task 03 — Website Performance Analysis & Optimization
 
 Tested the portfolio, Wikipedia, and Shopify with Google PageSpeed Insights. Reviewed mobile and desktop performance, Lighthouse results, Core Web Vitals, and practical optimization opportunities.
