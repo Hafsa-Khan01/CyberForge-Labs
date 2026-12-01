@@ -5,7 +5,7 @@ create table if not exists public.bookings (
   id bigint generated always as identity primary key,
   full_name text not null check (char_length(trim(full_name)) between 1 and 80),
   email text not null check (char_length(email) between 3 and 254),
-  event_date date not null check (event_date >= current_date),
+  event_date date not null,
   guests integer not null check (guests between 1 and 6),
   notes text check (notes is null or char_length(notes) <= 500),
   created_at timestamptz not null default now()
