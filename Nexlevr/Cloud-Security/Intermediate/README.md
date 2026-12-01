@@ -28,9 +28,10 @@ Reviewed the live portfolio's hosting, HTTPS, local backup, Analytics, SEO, cont
 
 ## Task 03 — Deploy a Full-Stack App
 
-Created Booking Desk, a booking-request application using HTML, CSS, JavaScript, Supabase PostgreSQL and GitHub Pages. The source includes the booking form, database schema with Row Level Security, deployment configuration and rollback instructions. Live deployment and database verification remain pending Supabase project setup and GitHub Actions secrets.
+Built and deployed Booking Desk, a booking-request application using HTML, CSS, JavaScript, Supabase PostgreSQL and GitHub Pages. The GitHub Actions deployment completed successfully, the live form loaded, and a test submission displayed the confirmation message. Supabase reports the project and core services as healthy. The database table was created with Row Level Security enabled; a separate visual audit of the inserted test row in Table Editor remains a recommended final check.
 
-**Application and report:** [Task 03 — Deploy a Full-Stack App](Task-03/Task-03-Deploy-a-Full-Stack-App.md)  
+**Live application:** [Booking Desk](https://hafsa-khan01.github.io/CyberForge-Labs/)  
+**Report:** [Task 03 — Deploy a Full-Stack App](Task-03/Task-03-Deploy-a-Full-Stack-App.md)  
 **Source code:** [Task 03 application](Task-03/)  
 **Database schema:** [Supabase schema](Task-03/supabase/schema.sql)  
 **Deployment workflow:** [Deploy Booking Desk](../../../.github/workflows/deploy-booking-desk.yml)
