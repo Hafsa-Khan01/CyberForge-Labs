@@ -2,7 +2,7 @@
 
 ## Task 01 — Launch a Website in the Cloud
 
-Published a personal portfolio website using GitHub Pages and documented the launch and hosting process.
+Published a personal portfolio website using GitHub Pages and documented the launch and hosting process. The source HTML is included in [Task 01 Source Code](Task-01/Source-Code/index.html).
 
 **Report:** [Task 01 — Launch a Website in the Cloud (PDF)](Reports/Task-01-Launch-a-Website-in-the-Cloud.pdf)
 
