@@ -26,6 +26,11 @@ Reviewed the live portfolio's hosting, HTTPS, local backup, Analytics, SEO, cont
 **Report:** [Task 02 — Website Launch Checklist](Task-02/Task-02-Website-Launch-Checklist.md)  
 **Evidence:** [Task 02 Evidence](Task-02/Evidence/)
 
-## Task 03
+## Task 03 — Deploy a Full-Stack App
 
-Report and evidence will be added after the task is completed.
+Created Booking Desk, a booking-request application using HTML, CSS, JavaScript, Supabase PostgreSQL and GitHub Pages. The source includes the booking form, database schema with Row Level Security, deployment configuration and rollback instructions. Live deployment and database verification remain pending Supabase project setup and GitHub Actions secrets.
+
+**Application and report:** [Task 03 — Deploy a Full-Stack App](Task-03/Task-03-Deploy-a-Full-Stack-App.md)  
+**Source code:** [Task 03 application](Task-03/)  
+**Database schema:** [Supabase schema](Task-03/supabase/schema.sql)  
+**Deployment workflow:** [Deploy Booking Desk](../../../.github/workflows/deploy-booking-desk.yml)
