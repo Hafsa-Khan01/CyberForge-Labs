@@ -1,4 +1,4 @@
-# CyberForge Academy — Hosting & Infrastructure Plan
+# HackingBird — Hosting & Infrastructure Plan
 
 **Prepared by:** Hafsa Khan  
 **NEXLEVR Cloud Security Internship — Advanced Quest 1**  
@@ -6,9 +6,18 @@
 
 ## 1. Startup overview
 
-CyberForge Academy is a mock cybersecurity education startup inspired by hands-on learning platforms. It will provide guided learning paths, short lessons, student accounts, progress tracking, quizzes, capture-the-flag style challenges and browser-accessible practical labs.
+**HackingBird** is a planned cybersecurity learning and practice platform. Its goal is to help learners understand how attacks work, how systems are defended and how security incidents are detected and investigated.
 
-This document is an infrastructure plan. It does not claim that the production platform has already been built.
+The platform will cover four connected domains:
+
+- **Offensive Security (Red Team):** ethical hacking foundations, reconnaissance, web application security, vulnerability assessment and penetration-testing labs using authorised targets.
+- **Defensive Security (Blue Team):** system hardening, network defence, endpoint security, log analysis, threat detection and incident response.
+- **Security Operations Centre (SOC):** analyst workflows, alert triage, SIEM investigations, event correlation, incident documentation and escalation exercises.
+- **Purple Team:** guided exercises that connect offensive techniques with defensive detections, helping learners validate controls and improve detection coverage.
+
+Additional platform features are planned to include learning paths, lessons, quizzes, CTF challenges, browser-based exercises, learner profiles, progress tracking and achievements.
+
+This document is an infrastructure plan. It does not claim that the production platform or its labs have already been built.
 
 **Initial sizing assumptions:** approximately 500 registered learners, up to 100 monthly active learners, a small team, modest course-file storage and limited concurrent lab sessions. These are planning assumptions, not measured traffic.
 
@@ -16,9 +25,12 @@ This document is an infrastructure plan. It does not claim that the production p
 
 - Public website and responsive learner dashboard.
 - Authentication, learner profiles, course enrolments and progress records.
-- Relational database for accounts, courses, scores and progress.
-- Object storage for course files, lab instructions, images and downloads.
+- Learning paths for offensive security, defensive security, SOC and purple-team topics.
+- Relational database for accounts, courses, scores, lab sessions and progress.
+- Object storage for course files, lab instructions, evidence templates and downloads.
 - Transactional email for verification, password resets and notifications.
+- CTF challenge engine with submissions, scoring and hints.
+- SOC simulation content using safe, prepared logs and alert scenarios.
 - Automated deployment, backups, monitoring, logging and security controls.
 - Isolated practical lab environments that cannot access production systems or other learners' sessions.
 
@@ -37,14 +49,15 @@ This document is an infrastructure plan. It does not claim that the production p
 | Frontend / web app | Vercel Pro | Production hosting, HTTPS, Git integration and preview deployments. |
 | Application/API | Server-side application/API layer | Protected operations; privileged operations stay server-side. |
 | Authentication and database | Supabase Pro | Managed PostgreSQL, authentication and database APIs; apply row-level security (RLS). |
-| File storage | Cloudflare R2 | Course assets and lab downloads; private buckets and short-lived signed URLs for restricted files. |
+| File storage | Cloudflare R2 | Course assets, challenge files and lab downloads; private buckets and short-lived signed URLs for restricted files. |
 | Transactional email | Resend Free initially | Verification and transactional notifications; upgrade when volume requires it. |
 | Domain and DNS | Cloudflare Registrar and DNS | Domain registration and DNS management; enable registrar lock and MFA where available. |
 | Source control and CI/CD | GitHub + GitHub Actions | Tests and deployment on approved branch updates. |
 | Uptime monitoring | UptimeRobot Free | HTTP checks and email alerts. |
 | Practical labs | Separate disposable lab compute | Isolated, time-limited lab sessions with strict egress controls and resource quotas. |
+| SOC practice data | Prepared datasets and isolated lab telemetry | Safe log and alert investigation exercises without exposing production telemetry. |
 
-**Request flow:** Learner browser → Vercel-hosted web app → protected application/API operations → Supabase identity and PostgreSQL. Course files are delivered from private R2 storage through controlled access. Resend sends transactional email. GitHub Actions deploys approved changes. UptimeRobot checks the public application. Lab workloads run separately from the production application and database.
+**Request flow:** Learner browser → Vercel-hosted web app → protected application/API operations → Supabase identity and PostgreSQL. Course and challenge files are delivered from private R2 storage through controlled access. Resend sends transactional email. GitHub Actions deploys approved changes. UptimeRobot checks the public application. Practical labs and SOC exercises run separately from the production application and database.
 
 ## 5. Monthly cost estimate
 
@@ -68,6 +81,8 @@ A lean prototype can start near USD 0.93/month plus any lab compute by using eli
 | Exposed API keys or secrets | Account takeover or data exposure. | Store secrets in provider/GitHub secret stores; use least-privilege keys; rotate exposed credentials. |
 | Broken access control or weak RLS | Learners may view or change other users' records. | Enable and test RLS policies; enforce authorization server-side; add negative access tests. |
 | Lab escape or cross-tenant access | A learner may reach another lab or production systems. | Use isolated networks, disposable VMs/containers, no production credentials, strict egress rules and resource quotas. |
+| Unsafe offensive exercises | Testing may affect systems outside the intended scope. | Use purpose-built targets, explicit scope, isolated networks and clear rules of engagement. |
+| SOC data containing sensitive information | Exposure of real personal or operational data. | Use sanitised or synthetic datasets for training; restrict access and retention. |
 | Malicious uploads | Malware distribution or stored XSS. | Restrict file types and size, scan uploads, use private buckets and safe download headers. |
 | Database loss or ransomware | Loss of learner progress and course data. | Enable daily backups, maintain independent encrypted exports, test restoration and limit backup access. |
 | DDoS or traffic spikes | Service outage and unexpected bills. | Use CDN/WAF protections, rate limits, spend alerts, quotas and incident procedures. |
@@ -88,14 +103,15 @@ A lean prototype can start near USD 0.93/month plus any lab compute by using eli
 - Start with the managed MVP architecture and monitor active users, database load, storage, bandwidth and lab concurrency.
 - Set billing alerts and usage limits wherever supported; review invoices monthly.
 - Move to larger database or application tiers only when metrics show a sustained need.
-- Scale lab capacity independently so a lab spike cannot take down learner accounts.
+- Scale practical labs independently so a lab spike cannot take down learner accounts.
 - Add a queue for lab provisioning and asynchronous tasks before introducing high concurrency.
+- Begin SOC simulations with prepared log datasets; add live telemetry collection only when access, privacy, retention and isolation controls are ready.
 
 ## 9. Recommendation
 
 Choose **Option A — Managed Cloud** for the initial launch. It provides the best balance of delivery speed, managed database operations, security controls and predictable base cost for a small startup.
 
-Keep lab compute separate and treat its cost as a variable budget line until concurrent sessions and lab resource profiles are known. Review actual usage after the first month before increasing paid tiers.
+Build the learning experience around four connected tracks: offensive security, defensive security, SOC operations and purple-team validation. Keep lab compute separate and treat its cost as a variable budget line until concurrent sessions and lab resource profiles are known. Review actual usage after the first month before increasing paid tiers.
 
 ## 10. Pricing references
 
