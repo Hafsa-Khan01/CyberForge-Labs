@@ -5,51 +5,194 @@
 **Prepared by:** Hafsa Khan  
 **Website:** https://hafsa-khan01.github.io/my-portfolio/  
 **Source repository:** https://github.com/Hafsa-Khan01/my-portfolio  
-**Test profile:** Lighthouse 13.5 · Mobile · Moto G Power emulation · Slow 4G · Initial page load
+**Implementation file:** `index.html`
 
 ## Objective
 
-Improve the loading experience of a self-built website, review Lighthouse diagnostics, apply practical optimisations, and compare a consistent before-and-after audit.
+Run Lighthouse against a website I built, identify performance bottlenecks, apply practical front-end changes, and compare the measured results. This report includes code excerpts from the current portfolio source so the implementation can be reviewed and reproduced.
 
-## Baseline measurement
+## Before optimisation
 
-The clean baseline captured on 21 November 2026 at 8:17 PM reported:
+The recorded baseline on 21 November 2026 at 8:17 PM (GMT+5) used Lighthouse mobile emulation.
 
-| Audit | Baseline |
+| Metric | Before |
 |---|---:|
 | Performance | 37 |
 | Accessibility | 100 |
 | Best Practices | 96 |
 | SEO | 100 |
-| First Contentful Paint | 3.7 s |
-| Largest Contentful Paint | 6.8 s |
-| Total Blocking Time | 1,110 ms |
-| Cumulative Layout Shift | 0 |
+| First Contentful Paint (FCP) | 3.7 s |
+| Largest Contentful Paint (LCP) | 6.8 s |
+| Total Blocking Time (TBT) | 1,110 ms |
+| Cumulative Layout Shift (CLS) | 0 |
 | Speed Index | 14.1 s |
 
-The baseline diagnostics identified expensive style/layout work, third-party Google Tag Manager execution, an additional Google font request, forced reflow, and opportunities to reduce off-screen rendering work.
+The baseline review highlighted main-thread work, third-party analytics execution, an unnecessary font-family request, layout measurement work, off-screen rendering, and expensive visual effects.
 
-## Changes applied to the portfolio
+## Optimisations applied
 
-The following changes are present in the portfolio's main branch:
+The following changes are reflected in the current `index.html` on the portfolio's main branch:
 
-1. **Analytics loading:** Google Tag Manager is loaded after the page load event using an idle callback, with a timeout fallback, rather than being inserted during initial document parsing.
-2. **Font payload:** Removed the unused Share Tech Mono family from the primary Google Fonts request and changed the monospace token to a system font stack.
-3. **Layout work:** Removed the ResizeObserver-based scanline height measurement. The scanline uses viewport-based animation and does not need page-size measurement.
-4. **Off-screen sections:** Applied content-visibility: auto and an intrinsic-size hint to non-hero sections.
-5. **Visual effects:** Reduced blur intensity on the header and selected glass-style components.
-6. **Motion accessibility:** Added a site-wide reduced-motion treatment for users whose operating system requests reduced motion.
+1. Deferred Google Analytics script loading until after the page load event, using `requestIdleCallback` with a timeout fallback.
+2. Removed the unused Share Tech Mono family from the primary Google Fonts request and used a system monospace stack for the `--mono` token.
+3. Removed the ResizeObserver-based scanline height measurement; the scan beam now uses a viewport-based CSS transform animation.
+4. Added `content-visibility: auto` and `contain-intrinsic-size` to non-hero sections to defer off-screen rendering work.
+5. Reduced backdrop blur values on the sticky header and glass-style components.
+6. Added a `prefers-reduced-motion` media query and avoided setting up reveal animations when reduced motion is requested.
 
-The changes were delivered in two merged pull requests:
+These are the changes documented in the source and deployment history. They are not represented as ten separate fixes.
 
-- [PR #5 — Lighthouse optimisation](https://github.com/Hafsa-Khan01/my-portfolio/pull/5)
-- [PR #6 — Rendering pass](https://github.com/Hafsa-Khan01/my-portfolio/pull/6)
+## Code excerpts from the implementation
 
-## After measurement — 30 November 2026, 11:37 PM (GMT+5)
+### 1. Defer analytics until after the initial page load
 
-A successful Lighthouse run on the live portfolio reported the following:
+**Current implementation:**
 
-| Audit | Baseline | After |
+```html
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZWGW9BW821');
+
+  const loadAnalytics = () => {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZWGW9BW821';
+    document.head.appendChild(script);
+  };
+
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadAnalytics, { timeout: 4000 });
+    } else {
+      setTimeout(loadAnalytics, 1500);
+    }
+  }, { once: true });
+</script>
+```
+
+This moves the external analytics download away from the initial HTML parsing path. The idle callback has a timeout, and browsers without that API use a delayed fallback.
+
+### 2. Use a system monospace fallback and reduce font requests
+
+**Current font request and CSS token:**
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style"
+  href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@200;300;400;600;700&display=swap"
+  onload="this.onload=null;this.rel='stylesheet'">
+```
+
+```css
+:root {
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+```
+
+The primary font request no longer includes the unused Share Tech Mono family. Monospace labels can use fonts already available on the user's system.
+
+### 3. Defer rendering of sections outside the initial viewport
+
+**Current CSS:**
+
+```css
+section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+```
+
+This allows the browser to skip much of the rendering work for non-hero sections until they are close to the viewport, while the intrinsic size hint helps reserve layout space.
+
+### 4. Reduce expensive backdrop blur
+
+**Current CSS:**
+
+```css
+header {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.glass, .console, .console-body, .console-foot,
+.skill, .project, .research, .contact, .ticker,
+.role, .about-card, .focus-card, .stat-card,
+.info-card, .panel, .card {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+```
+
+The visual treatment is retained with smaller blur radii to reduce the cost of painting translucent elements.
+
+### 5. Use a viewport-based scanline animation
+
+**Current CSS:**
+
+```css
+.scan-beam {
+  animation: singleScanline 7s linear infinite;
+  will-change: transform;
+}
+
+@keyframes singleScanline {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100vh); }
+}
+```
+
+The animation uses the viewport height directly. It does not need JavaScript to measure document height or observe resize events.
+
+### 6. Respect reduced-motion preferences
+
+**Current CSS:**
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
+
+The related JavaScript also checks the preference before creating the reveal observer:
+
+```js
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const items = document.querySelectorAll('.reveal');
+
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  }), { threshold: .08 });
+
+  items.forEach(el => io.observe(el));
+} else {
+  items.forEach(el => el.classList.add('visible'));
+}
+```
+
+This avoids unnecessary reveal-animation setup for users who request reduced motion and provides a visible fallback.
+
+## After optimisation
+
+The successful after-audit on 30 November 2026 at 11:37 PM (GMT+5) reported:
+
+| Metric | Before | After |
 |---|---:|---:|
 | Performance | 37 | **94** |
 | Accessibility | 100 | 100 |
@@ -61,28 +204,32 @@ A successful Lighthouse run on the live portfolio reported the following:
 | Cumulative Layout Shift | 0 | 0 |
 | Speed Index | 14.1 s | **2.5 s** |
 
-**Performance increased by 57 points** compared with the recorded baseline. FCP decreased by 1.2 s, LCP by 4.2 s, TBT by 1,080 ms, and Speed Index by 11.6 s. CLS remained at zero.
+Performance improved by 57 points. FCP decreased by 1.2 seconds, LCP by 4.2 seconds, TBT by 1,080 milliseconds, and Speed Index by 11.6 seconds. CLS remained at zero.
 
-Test profile: Lighthouse 13.5.0, Chromium 158.0.0.0, Moto G Power emulation, Mobile, Slow 4G throttling, single-page session, initial page load.
+**Test profile:** Lighthouse 13.5.0, Chromium 158.0.0.0, Moto G Power emulation, Mobile, Slow 4G throttling, initial page load.
 
-### Remaining diagnostics
+## Remaining findings
 
-The after-audit still reported 3.3 s of main-thread work, one back/forward cache failure reason, and eight long main-thread tasks. These are follow-up opportunities and do not negate the measured score. Best Practices remained at 96; Lighthouse reported browser console errors and additional security-header / isolation checks to review. Accessibility remained 100, with ten manual checks listed by Lighthouse.
+The after-audit still reported 3.3 seconds of main-thread work, eight long main-thread tasks, and a back/forward cache failure reason. Best Practices remained at 96. These are recorded as follow-up items rather than being described as fixed.
 
-Earlier attempts on 30 November were not used as the after measurement: one was affected by a Chrome extension warning, and another ended with NO_FCP. The successful 11:37 PM report is the after result recorded above.
+Earlier runs on 30 November were excluded from the comparison because one was affected by a Chrome extension warning and another ended with `NO_FCP`. The successful 11:37 PM run is used as the after result.
 
-## Evidence
-
-The Lighthouse result was supplied as the captured report text. Save the full Lighthouse report or genuine screenshots alongside this document when available; no screenshot file is represented as attached evidence in this commit.
-
-## Reproducible validation procedure
+## Validation steps
 
 1. Open the live portfolio in Chrome.
 2. Open DevTools → Lighthouse.
-3. Select Mobile and Performance, then run the initial page-load audit.
-4. Keep the browser foregrounded and avoid extensions that interfere with the run.
+3. Select Mobile and Performance.
+4. Run an initial page-load audit with the browser in the foreground.
 5. Record Performance, FCP, LCP, TBT, CLS and Speed Index.
-6. Compare against the baseline table above using the same Lighthouse version, device emulation and throttling where possible.
+6. Compare the results using the same device emulation, throttling and Lighthouse version where possible.
+
+## Evidence
+
+The baseline and after-audit measurements are documented above from the recorded Lighthouse results. Add the original Lighthouse screenshots or exported HTML reports to `Task-01/Evidence/` when available. No screenshot is claimed as attached by this report.
+
+## Conclusion
+
+The portfolio's recorded mobile Performance score increased from 37 to 94 after the documented front-end changes. The source excerpts show how analytics loading, font requests, off-screen rendering, blur effects and motion handling were adjusted. Remaining Lighthouse findings are listed transparently for future work.
 
 ---
 
