@@ -1,24 +1,28 @@
-# Startup Hosting & Infrastructure Plan
+# THomIN — Hosting & Infrastructure Plan
 
 **Prepared by:** Hafsa Khan  
 **NEXLEVR Cloud Security Internship — Advanced Quest 1**  
-**Project type:** Fictional startup infrastructure plan
+**Project type:** Fictional real-estate startup infrastructure plan
 
 ## 1. Startup overview
 
-**TeamBoard** is a fictional task-management web service for small teams. It allows users to organise projects, assign tasks, set due dates and track progress from a shared workspace.
+**THomIN** is a fictional real-estate and property-discovery service. Visitors can browse property listings, review prices and locations, and send an inquiry about a property.
+
+**Brand interpretation:** The Home In  
+**Tagline:** Find Your Place. Feel at Home.
 
 This document is an infrastructure plan only. It does not claim that a production service has been built.
 
-**Initial sizing assumptions:** approximately 500 registered users, up to 100 monthly active users, a small team and modest file storage. These are planning assumptions, not measured traffic.
+**Initial sizing assumptions:** approximately 500 registered users, up to 100 monthly active users, a small team and modest image storage. These are planning assumptions, not measured traffic.
 
 ## 2. Core requirements
 
-- Public website and responsive team dashboard.
-- User authentication and role-based workspace access.
-- Relational database for users, workspaces, tasks and activity records.
-- Object storage for optional task attachments.
-- Transactional email for account verification and notifications.
+- Public, responsive real-estate website.
+- Property listing pages with images, prices, locations and descriptions.
+- Search and filtering by property type and location.
+- Property inquiry/contact form.
+- Relational database for listings and inquiry records if dynamic functionality is introduced.
+- Object storage for property images.
 - Automated deployment, backups, monitoring and logging.
 - Secure handling of credentials and user data.
 
@@ -35,15 +39,15 @@ This document is an infrastructure plan only. It does not claim that a productio
 | Component | Recommended service | Purpose |
 |---|---|---|
 | Frontend / web app | Vercel Pro | Production hosting, HTTPS and Git-based deployments. |
-| Application/API | Server-side application/API layer | Protected operations; privileged actions remain server-side. |
-| Authentication and database | Supabase Pro | Managed PostgreSQL and authentication; apply row-level security (RLS). |
-| File storage | Cloudflare R2 | Optional task attachments in private storage. |
-| Transactional email | Resend Free initially | Verification and task notifications. |
+| Application/API | Server-side application/API layer | Protected inquiry operations; privileged actions remain server-side. |
+| Database | Supabase Pro | Managed PostgreSQL for property listings and inquiries; apply row-level security (RLS). |
+| Image storage | Cloudflare R2 | Property photos in controlled object storage. |
+| Transactional email | Resend Free initially | Inquiry notifications and confirmations. |
 | Domain and DNS | Cloudflare Registrar and DNS | Domain and DNS management; enable MFA and registrar lock. |
 | Source control and CI/CD | GitHub + GitHub Actions | Tests and deployment from approved branch updates. |
 | Uptime monitoring | UptimeRobot Free | HTTP checks and email alerts. |
 
-**Request flow:** User browser → hosted web app → protected application/API operations → Supabase authentication and PostgreSQL. Optional attachments are stored in private object storage. GitHub Actions deploys approved changes, while uptime monitoring checks the public application.
+**Request flow:** Visitor browser → hosted THomIN website → protected application/API operations → Supabase database. Property images are served from object storage. GitHub Actions deploys approved changes, while uptime monitoring checks the public website.
 
 ## 5. Monthly cost estimate
 
@@ -65,12 +69,12 @@ A prototype may start on eligible free tiers, but free tiers are not a productio
 | Risk | Potential impact | Mitigation |
 |---|---|---|
 | Exposed API keys or secrets | Account takeover or data exposure. | Store secrets in provider/GitHub secret stores, use least-privilege keys and rotate exposed credentials. |
-| Broken access control | Users may access another team's records. | Enable and test RLS; enforce authorization server-side. |
-| Malicious file uploads | Malware distribution or stored XSS. | Restrict file types and size, scan uploads and use private buckets. |
-| Database loss | Loss of team and task records. | Enable daily backups, keep independent exports and test restoration. |
+| Broken access control | Unauthorised access to inquiry records or listing management. | Enable and test RLS; enforce authorization server-side. |
+| Malicious property image uploads | Malware distribution or stored XSS. | Restrict file types and size, scan uploads and use controlled storage. |
+| Database loss | Loss of listings and inquiry records. | Enable scheduled backups, keep independent exports and test restoration. |
 | DDoS or traffic spikes | Service outage and unexpected bills. | Use CDN/WAF protections, rate limits, quotas and billing alerts. |
 | Vendor outage | Service interruption. | Keep regular exports and document recovery and migration steps. |
-| Email abuse | Spam and reputation damage. | Rate-limit email actions and configure SPF, DKIM and DMARC. |
+| Contact-form abuse | Spam and email reputation damage. | Add validation, rate limits and abuse monitoring. |
 
 ## 7. Backup and recovery approach
 
@@ -83,17 +87,17 @@ A prototype may start on eligible free tiers, but free tiers are not a productio
 
 ## 8. Scaling and operations
 
-- Start with the managed MVP architecture and monitor active users, database load, storage and bandwidth.
+- Start with the managed MVP architecture and monitor visitors, listing views, database load, image storage and bandwidth.
 - Set billing alerts and usage limits wherever supported.
 - Upgrade database or application tiers only when metrics show a sustained need.
-- Add a queue for background notifications and scheduled work as usage grows.
+- Add a queue for inquiry notifications and background work as usage grows.
 - Review service usage and costs monthly.
 
 ## 9. Recommendation
 
-Choose **Option A — Managed Cloud** for the initial launch. It provides a practical balance of delivery speed, managed database operations, security controls and predictable base cost for a small startup.
+Choose **Option A — Managed Cloud** for the initial launch. It provides a practical balance of delivery speed, managed database operations, security controls and predictable base cost for a small real-estate startup.
 
-Start with a simple team workspace and task workflow. Review actual usage after the first month before increasing paid service tiers.
+Start with property browsing and an inquiry workflow. Review actual usage after the first month before increasing paid service tiers.
 
 ## 10. Pricing references
 
