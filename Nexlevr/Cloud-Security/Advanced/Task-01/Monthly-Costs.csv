@@ -1,10 +1,10 @@
 Service,Selected plan / assumption,Monthly USD,Notes / source
 Web hosting,Vercel Pro — 1 deploying seat,20,https://vercel.com/pricing
 Database + authentication,Supabase Pro — first project,25,https://supabase.com/pricing
-File storage,Cloudflare R2 — within 10 GB-month free allowance,0,https://developers.cloudflare.com/r2/pricing/
-Transactional email,Resend Free — up to 3000 emails/month and 100/day,0,https://resend.com/pricing
+File storage,Cloudflare R2 — within free allowance,0,https://developers.cloudflare.com/r2/pricing/
+Transactional email,Resend Free — within starter allowance,0,https://resend.com/pricing
 Domain,.com at 11.17/year converted to monthly,=11.17/12,https://pricing.registrar.cloudflare.com/?q=com
-Uptime monitoring,UptimeRobot Free — 50 monitors and 5-minute checks,0,https://uptimerobot.com/pricing/
+Uptime monitoring,UptimeRobot Free — within starter allowance,0,https://uptimerobot.com/pricing/
 CI/CD,GitHub Actions — public repository standard runners,0,https://github.com/pricing
-Practical lab compute,Variable and excluded until concurrency and lab size are defined,0,Separate isolated compute budget required
-Estimated monthly total,Excluding lab compute,=SUM(C2:C9),Before taxes usage overages and optional add-ons
+Optional compute,Variable and excluded until requirements are defined,0,Separate budget required
+Estimated monthly total,Excluding optional compute,=SUM(C2:C9),Before taxes usage overages and optional add-ons
