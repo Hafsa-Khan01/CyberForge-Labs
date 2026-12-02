@@ -1,115 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="Discover thoughtfully selected homes and apartments with THomIN. Find your place. Feel at home.">
-  <title>THomIN — Find Your Place</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#202720;--muted:#72776e;--paper:#f7f5f0;--white:#fff;--green:#344b3d;--sage:#dce4d9;--line:#e7e4dc;--gold:#c6a875}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:"Playfair Display",serif;font-size:30px;font-weight:700;letter-spacing:-1.3px}.brand span{color:var(--green)}.nav{display:flex;align-items:center;gap:32px;color:#555d54;font-size:13px}.nav a:hover{color:var(--green)}.nav-cta{background:var(--green);color:white;padding:12px 18px;border-radius:3px}
-    .hero{padding:70px 0 54px;display:grid;grid-template-columns:1fr .9fr;gap:54px;align-items:center}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#788474;font-weight:700}.hero h1{font-family:"Playfair Display",serif;font-size:clamp(46px,6vw,76px);line-height:1.04;letter-spacing:-2.4px;font-weight:500;margin:18px 0 20px;max-width:570px}.hero h1 em{color:#72836f;font-weight:500}.hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:440px}.hero-actions{display:flex;gap:13px;margin-top:28px;align-items:center}.btn{border:0;background:var(--green);color:white;padding:14px 22px;border-radius:3px;font-weight:600;font-size:13px;cursor:pointer;display:inline-block}.btn-light{background:transparent;color:var(--green);border:1px solid #bfc8bc}.hero-image{height:430px;position:relative;border-radius:3px;overflow:hidden;background:#d7d9d1}.hero-image img{width:100%;height:100%;object-fit:cover}.image-note{position:absolute;bottom:18px;left:18px;background:#fff;padding:13px 17px;font-size:12px;box-shadow:0 8px 28px #0002}.image-note strong{display:block;font-size:14px;margin-bottom:3px}
-    .search-panel{background:white;padding:22px 24px;box-shadow:0 12px 35px #2633260b;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:15px;align-items:end;margin-bottom:74px}.field label{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#858b80;margin-bottom:9px;font-weight:700}.field input,.field select{width:100%;border:0;border-bottom:1px solid var(--line);padding:9px 0 11px;background:transparent;color:var(--ink);outline:none;font-size:13px}.search-panel .btn{height:42px;padding:0 24px}
-    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.section-head h2{font:500 38px/1.1 "Playfair Display",serif;margin:10px 0 0}.section-head p{color:var(--muted);font-size:13px;margin:0 0 4px}.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.property{background:white;border:1px solid #eeece6;min-width:0}.property-photo{height:220px;position:relative;overflow:hidden;background:#e6e6df}.property-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.property:hover .property-photo img{transform:scale(1.04)}.tag{position:absolute;top:14px;left:14px;background:white;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700}.property-body{padding:18px}.price{font:600 23px "Playfair Display",serif}.address{font-size:12px;color:var(--muted);margin:6px 0 16px}.facts{display:flex;gap:17px;border-top:1px solid var(--line);padding-top:13px;color:#656c62;font-size:11px}.facts span{display:flex;gap:5px;align-items:center}.property-title{font-size:14px;font-weight:600;margin-top:10px}
-    .about{margin:88px 0;background:var(--sage);padding:54px;display:grid;grid-template-columns:.8fr 1fr;gap:60px;align-items:center}.about h2{font:500 38px/1.15 "Playfair Display",serif;margin:13px 0}.about p{font-size:13px;color:#596459;line-height:1.9}.about-stat{display:flex;gap:30px;margin-top:22px}.about-stat strong{display:block;font:600 25px "Playfair Display",serif}.about-stat small{font-size:10px;color:#6c766b}
-    .contact{display:grid;grid-template-columns:.8fr 1fr;gap:65px;padding:12px 0 82px}.contact h2{font:500 40px "Playfair Display",serif;margin:12px 0}.contact p{color:var(--muted);font-size:13px;line-height:1.8}.form{background:white;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.form .field.full{grid-column:1/-1}.form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid var(--line);background:#fff;outline:none;font-size:12px}.form textarea{min-height:92px;resize:vertical}.form button{grid-column:1/-1;justify-self:start}.notice{grid-column:1/-1;font-size:12px;color:var(--green);display:none}
-    footer{background:#26372d;color:#e8ece6;padding:28px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center}.footer-brand{font:600 25px "Playfair Display",serif}.footer-note{font-size:11px;color:#c0c9bf}.footer-links{display:flex;gap:20px;font-size:11px;color:#d5ddd4}
-    @media(max-width:800px){.nav{gap:15px}.hero{grid-template-columns:1fr;gap:30px;padding-top:48px}.hero-image{height:340px}.search-panel{grid-template-columns:1fr 1fr;margin-bottom:58px}.search-panel .btn{width:100%}.listings{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:15px;padding:35px}.contact{grid-template-columns:1fr;gap:25px}}
-    @media(max-width:540px){.wrap{width:min(100% - 30px,1160px)}.topbar{height:66px}.brand{font-size:26px}.nav a:not(.nav-cta){display:none}.nav-cta{padding:10px 12px}.hero h1{font-size:49px}.hero-image{height:280px}.search-panel{grid-template-columns:1fr;padding:19px}.listings{grid-template-columns:1fr}.property-photo{height:235px}.section-head{align-items:start;gap:12px;flex-direction:column}.section-head h2{font-size:33px}.about{margin:65px 0;padding:27px}.about h2,.contact h2{font-size:34px}.form{grid-template-columns:1fr;padding:19px}.form .field.full,.form button,.notice{grid-column:1}.footer-inner{align-items:flex-start;gap:16px;flex-direction:column}.footer-links{flex-wrap:wrap}}
-  </style>
-</head>
-<body>
-  <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="THomIN home">THom<span>IN</span></a>
-    <nav class="nav" aria-label="Main navigation"><a href="#homes">Discover</a><a href="#about">Our approach</a><a href="#contact">Contact</a><a class="nav-cta" href="#homes">Explore homes</a></nav>
-  </header>
-  <main>
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow">A place to call yours</div>
-        <h1>Come home to <em>something</em> beautiful.</h1>
-        <p>Thoughtfully selected homes, welcoming neighbourhoods and a clearer way to find your next place. Your next chapter starts here.</p>
-        <div class="hero-actions"><a class="btn" href="#homes">Explore properties</a><a class="btn btn-light" href="#about">Discover THomIN</a></div>
-      </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Contemporary home with a warm, light-filled interior">
-        <div class="image-note"><strong>Spaces that feel like home</strong><span>Find a place for your next chapter</span></div>
-      </div>
-    </section>
-    <section class="wrap" aria-label="Search properties">
-      <form class="search-panel" id="searchForm">
-        <div class="field"><label for="location">Location</label><input id="location" placeholder="City or neighbourhood"></div>
-        <div class="field"><label for="type">Property type</label><select id="type"><option value="all">All properties</option><option value="House">House</option><option value="Apartment">Apartment</option><option value="Villa">Villa</option></select></div>
-        <div class="field"><label for="budget">Maximum price</label><select id="budget"><option value="any">Any budget</option><option value="15000000">PKR 1.5 Crore</option><option value="25000000">PKR 2.5 Crore</option><option value="40000000">PKR 4 Crore</option></select></div>
-        <button class="btn" type="submit">Find a home</button>
-      </form>
-    </section>
-    <section class="wrap" id="homes">
-      <div class="section-head"><div><div class="eyebrow">Selected for you</div><h2>Find your place.</h2></div><p id="resultCount">A few places worth a closer look</p></div>
-      <div class="listings" id="listings">
-        <article class="property" data-location="islamabad f-6" data-type="House" data-price="28500000">
-          <div class="property-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Modern two-storey house with landscaped front garden"><span class="tag">For sale</span></div>
-          <div class="property-body"><div class="price">PKR 2.85 Crore</div><div class="property-title">Contemporary family home</div><div class="address">F-6, Islamabad</div><div class="facts"><span>4 beds</span><span>3 baths</span><span>10 Marla</span></div></div>
-        </article>
-        <article class="property" data-location="lahore gulberg" data-type="Apartment" data-price="12500000">
-          <div class="property-photo"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Bright modern apartment living room"><span class="tag">For sale</span></div>
-          <div class="property-body"><div class="price">PKR 1.25 Crore</div><div class="property-title">Light-filled city apartment</div><div class="address">Gulberg, Lahore</div><div class="facts"><span>2 beds</span><span>2 baths</span><span>1,250 sq ft</span></div></div>
-        </article>
-        <article class="property" data-location="rawalpindi bahria town" data-type="Villa" data-price="36500000">
-          <div class="property-photo"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Modern villa with landscaped outdoor space"><span class="tag">For sale</span></div>
-          <div class="property-body"><div class="price">PKR 3.65 Crore</div><div class="property-title">Quiet garden-side villa</div><div class="address">Bahria Town, Rawalpindi</div><div class="facts"><span>5 beds</span><span>4 baths</span><span>1 Kanal</span></div></div>
-        </article>
-      </div>
-      <p id="emptyState" style="display:none;color:#72776e;font-size:13px;padding:22px 0">No demo properties match those filters. Try a different search.</p>
-    </section>
-    <section class="wrap about" id="about">
-      <div><div class="eyebrow">The THomIN feeling</div><h2>More than a property. A place to belong.</h2></div>
-      <div><p>Finding a home should feel considered, clear and personal. THomIN brings property details together in one calm space, helping you explore possibilities and take the next step with confidence.</p><div class="about-stat"><div><strong>Curated</strong><small>Thoughtful listings</small></div><div><strong>Clear</strong><small>Useful property details</small></div><div><strong>Simple</strong><small>Easy enquiries</small></div></div></div>
-    </section>
-    <section class="wrap contact" id="contact">
-      <div><div class="eyebrow">Let's find your place</div><h2>Have a home in mind?</h2><p>Tell us what you're looking for and we'll help you take the next step.</p><p>Whether you're exploring your first apartment or a place for the whole family, start with a simple enquiry.</p></div>
-      <form class="form" id="inquiryForm">
-        <div class="field"><label for="name">Your name</label><input id="name" required placeholder="Full name"></div>
-        <div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div>
-        <div class="field full"><label for="interest">I'm interested in</label><select id="interest"><option>Buying a property</option><option>Renting a property</option><option>Listing a property</option><option>General enquiry</option></select></div>
-        <div class="field full"><label for="message">A little about what you need</label><textarea id="message" placeholder="Preferred location, property type or any questions..."></textarea></div>
-        <button class="btn" type="submit">Send enquiry</button>
-        <div class="notice" id="formNotice" role="status">Thanks! This is a website demo; your details have not been sent or stored.</div>
-      </form>
-    </section>
-  </main>
-  <footer><div class="wrap footer-inner"><div><div class="footer-brand">THomIN</div><div class="footer-note">Find Your Place. Feel at Home.</div></div><div class="footer-links"><a href="#homes">Properties</a><a href="#about">About</a><a href="#contact">Contact</a><span>© 2026 THomIN · Demo project</span></div></div></footer>
-  <script>
-    const searchForm=document.getElementById('searchForm');
-    const cards=[...document.querySelectorAll('.property')];
-    searchForm.addEventListener('submit',event=>{
-      event.preventDefault();
-      const location=document.getElementById('location').value.trim().toLowerCase();
-      const type=document.getElementById('type').value;
-      const budget=document.getElementById('budget').value;
-      let visible=0;
-      cards.forEach(card=>{
-        const matchLocation=!location||card.dataset.location.includes(location);
-        const matchType=type==='all'||card.dataset.type===type;
-        const matchBudget=budget==='any'||Number(card.dataset.price)<=Number(budget);
-        const show=matchLocation&&matchType&&matchBudget;
-        card.style.display=show?'':'none';
-        if(show)visible++;
-      });
-      document.getElementById('resultCount').textContent=visible+' demo propert'+(visible===1?'y':'ies')+' found';
-      document.getElementById('emptyState').style.display=visible?'none':'block';
-      document.getElementById('homes').scrollIntoView({behavior:'smooth'});
-    });
-    document.getElementById('inquiryForm').addEventListener('submit',event=>{
-      event.preventDefault();
-      document.getElementById('formNotice').style.display='block';
-      event.target.reset();
-    });
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b36">
+<meta name="description" content="Find your place with THomIN. Explore selected homes, apartments and villas.">
+<title>THomIN — Find Your Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#45a8e8;--ink:#17232c;--muted:#64727c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8f8;color:var(--ink);font-family:"DM Sans",sans-serif}.shell{width:min(1320px,calc(100% - 44px));margin:0 auto}
+.hero-wrap{padding:22px 0 0;background:#e8eef0}.hero{height:min(760px,calc(100vh - 44px));min-height:650px;position:relative;overflow:hidden;border-radius:17px;background:#55717d;box-shadow:0 24px 70px #1d35452b}.hero-bg,.hero-bg:after{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 53%;filter:saturate(.84)}.hero-bg:after{content:"";background:linear-gradient(90deg,#101f2b9c 0%,#152c3c48 52%,#152c3c1c 100%),linear-gradient(0deg,#101c2470,transparent 45%)}
+.nav{position:absolute;z-index:3;top:22px;left:28px;right:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 18px;border:1px solid #ffffff66;border-radius:15px;background:#ffffff20;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);color:#fff}.logo{font-family:Manrope,sans-serif;font-weight:800;font-size:23px;letter-spacing:-1.5px}.logo span{color:#a8e36d}.navlinks{display:flex;align-items:center;gap:5px;padding:4px;border-radius:30px;background:#ffffff18}.navlinks a{font-size:11px;color:#fff;padding:10px 14px;border-radius:25px}.navlinks a.active,.navlinks a:hover{background:#fff;color:#1c3544}.nav-actions{display:flex;justify-content:flex-end;gap:9px}.nav-actions a{font-size:11px;padding:10px 17px;border-radius:25px;border:1px solid #ffffff70}.nav-actions .login{background:#39a5e7;border-color:#39a5e7;color:#082c43;font-weight:700}
+.hero-copy{position:absolute;z-index:2;left:4.2%;bottom:9%;max-width:510px;color:white}.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:#d6e7ef}.hero-copy h1{font-family:Manrope,sans-serif;font-size:clamp(42px,5.2vw,70px);line-height:1.04;letter-spacing:-2.8px;margin:15px 0;font-weight:700}.hero-copy p{font-size:13px;line-height:1.8;color:#e6edf0;max-width:410px;margin:0}
+.search-card{position:absolute;z-index:2;right:4%;top:50%;transform:translateY(-34%);width:min(340px,34%);background:#fff;border-radius:18px;padding:23px 22px 20px;box-shadow:0 20px 55px #10273545}.search-card h2{font:700 20px/1.25 Manrope,sans-serif;letter-spacing:-.6px;margin:0 0 16px;color:#17232c}.field{margin:0 0 14px}.field label{display:block;font-size:10px;font-weight:700;margin-bottom:7px;color:#283640}.field input,.field select{width:100%;height:39px;border:1px solid #dce2e5;border-radius:22px;padding:0 13px;font-size:11px;color:#52616b;background:white;outline:none}.field input:focus,.field select:focus{border-color:#49a9e8;box-shadow:0 0 0 3px #49a9e81c}.quickfacts{display:flex;gap:6px;flex-wrap:wrap;margin:1px 0 15px}.quickfacts span{font-size:9px;color:#53616a;background:#f2f5f6;padding:6px 8px;border-radius:20px}.search-btn{width:100%;height:42px;border:0;border-radius:25px;background:linear-gradient(100deg,#4eb6eb,#3295d5);color:#08283a;font-size:12px;font-weight:700;cursor:pointer}
+.intro{background:white;padding:64px 7%;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}.intro h2,.section-title{font:700 34px/1.18 Manrope,sans-serif;letter-spacing:-1.2px;margin:0}.intro p{font-size:13px;line-height:1.9;color:#68747c;margin:3px 0}.section{padding:76px 0}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px}.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4598c9;font-weight:700;margin-bottom:10px}.section-top p{font-size:12px;color:#73808a}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 8px 30px #1832470b}.photo{height:225px;position:relative;background:#dce4e8}.photo img{width:100%;height:100%;object-fit:cover}.pill{position:absolute;left:14px;top:14px;background:#fff;padding:7px 11px;border-radius:20px;font-size:9px;font-weight:700}.card-body{padding:18px}.price{font:700 21px Manrope,sans-serif}.card h3{font-size:13px;margin:7px 0 5px}.location{font-size:11px;color:#71808a}.specs{border-top:1px solid #edf0f1;margin-top:15px;padding-top:13px;display:flex;gap:16px;font-size:10px;color:#64727b}
+.about{background:#eaf0f1;padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about p{font-size:13px;line-height:1.9;color:#65737b}.contact{padding:75px 0;display:grid;grid-template-columns:.8fr 1fr;gap:65px}.contact p{font-size:13px;color:#697780;line-height:1.8}.form{background:white;padding:26px;border-radius:10px;box-shadow:0 10px 35px #1832470b;display:grid;grid-template-columns:1fr 1fr;gap:15px}.form .field{margin:0}.form .full{grid-column:1/-1}.form textarea{width:100%;min-height:90px;border:1px solid #dce2e5;border-radius:12px;padding:12px;font:12px "DM Sans";resize:vertical}.form button{grid-column:1/-1;border:0;border-radius:24px;background:#359edb;color:#08283a;font-weight:700;padding:13px;cursor:pointer}.notice{display:none;grid-column:1/-1;font-size:12px;color:#35704b}footer{background:#142b38;color:#dce7ec;padding:27px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#9fb1ba;font-size:11px}.footlinks{display:flex;gap:20px;font-size:11px}
+@media(max-width:850px){.hero{min-height:720px;height:auto}.nav{grid-template-columns:1fr auto}.navlinks{grid-row:2;grid-column:1/-1;justify-self:center;margin-top:10px}.nav-actions{grid-column:2;grid-row:1}.search-card{top:120px;right:4%;transform:none;width:300px}.hero-copy{bottom:7%;left:5%;max-width:440px}.intro,.about{grid-template-columns:1fr;gap:20px}.cards{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){.shell{width:calc(100% - 22px)}.hero-wrap{padding-top:11px}.hero{min-height:790px;border-radius:12px}.nav{top:12px;left:12px;right:12px;padding:10px 12px}.logo{font-size:20px}.nav-actions a{padding:9px 11px}.navlinks a{padding:8px 10px;font-size:10px}.search-card{top:125px;left:50%;right:auto;transform:translateX(-50%);width:min(340px,calc(100% - 34px));padding:20px}.hero-copy{left:22px;right:22px;bottom:36px}.hero-copy h1{font-size:43px;letter-spacing:-1.8px}.hero-copy p{font-size:12px}.intro{padding:42px 25px}.intro h2,.section-title{font-size:29px}.section{padding:55px 0}.section-top{display:block}.cards{grid-template-columns:1fr}.photo{height:230px}.about{padding:42px 25px}.contact{padding:55px 0}.form{grid-template-columns:1fr;padding:19px}.form .full,.form button,.notice{grid-column:1}.foot{align-items:flex-start;flex-direction:column}.footlinks{flex-wrap:wrap}}
+</style></head><body>
+<div class="hero-wrap"><div class="shell"><section class="hero" id="home">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90" alt="Luxury contemporary villa with a swimming pool"></div>
+<header class="nav"><a class="logo" href="#home">THom<span>IN</span></a><nav class="navlinks"><a class="active" href="#home">Home</a><a href="#about">About Us</a><a href="#properties">Properties</a><a href="#services">Services</a><a href="#contact">Agents</a></nav><div class="nav-actions"><a href="#contact">Sign Up</a><a class="login" href="#contact">Login</a></div></header>
+<div class="hero-copy"><div class="eyebrow">Find your place. Feel at home.</div><h1>Discover Your Perfect Abode Confidently</h1><p>Explore thoughtfully selected homes and modern residences designed for comfort, beauty and the way you want to live.</p></div>
+<form class="search-card" id="searchForm"><h2>Find Homes That<br>Match Your Lifestyle</h2><div class="field"><label for="location">Location</label><input id="location" placeholder="City or neighbourhood"></div><div class="field"><label for="property">Property Name</label><input id="property" placeholder="House, apartment or villa"></div><div class="quickfacts"><span>⌂ 4 bed</span><span>♧ 2 Bathroom</span><span>▣ 2 Balcony</span></div><div class="field"><label for="budget">Max Budget</label><select id="budget"><option value="any">Any budget</option><option value="15000000">PKR 1.5 Crore max</option><option value="25000000">PKR 2.5 Crore max</option><option value="40000000">PKR 4 Crore max</option></select></div><button class="search-btn" type="submit">Search Properties</button></form>
+</section></div></div>
+<section class="intro shell" id="about"><h2>We Build More Than Homes</h2><p>Every detail is crafted to inspire comfort, connection and timeless living. THomIN brings beautiful spaces and useful property information together, helping you move towards a place that feels like yours.</p></section>
+<main class="shell"><section class="section" id="properties"><div class="section-top"><div><div class="kicker">A place for every chapter</div><h2 class="section-title">Explore Featured Properties</h2></div><p id="resultCount">Handpicked demo listings</p></div><div class="cards" id="cards">
+<article class="card" data-location="islamabad f-6" data-name="contemporary family house" data-price="28500000"><div class="photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Modern family house"><span class="pill">For Sale</span></div><div class="card-body"><div class="price">PKR 2.85 Crore</div><h3>Contemporary Family House</h3><div class="location">F-6, Islamabad</div><div class="specs"><span>4 Beds</span><span>3 Baths</span><span>10 Marla</span></div></div></article>
+<article class="card" data-location="lahore gulberg" data-name="modern city apartment" data-price="12500000"><div class="photo"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Bright modern apartment interior"><span class="pill">For Sale</span></div><div class="card-body"><div class="price">PKR 1.25 Crore</div><h3>Modern City Apartment</h3><div class="location">Gulberg, Lahore</div><div class="specs"><span>2 Beds</span><span>2 Baths</span><span>1,250 sq ft</span></div></div></article>
+<article class="card" data-location="rawalpindi bahria town" data-name="garden side luxury villa" data-price="36500000"><div class="photo"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Modern garden villa"><span class="pill">For Sale</span></div><div class="card-body"><div class="price">PKR 3.65 Crore</div><h3>Garden-Side Luxury Villa</h3><div class="location">Bahria Town, Rawalpindi</div><div class="specs"><span>5 Beds</span><span>4 Baths</span><span>1 Kanal</span></div></div></article>
+</div><p id="empty" style="display:none;color:#71808a;font-size:13px">No demo properties match your search. Try another location or budget.</p></section>
+<section class="about" id="services"><div><div class="kicker">The THomIN difference</div><h2 class="section-title">A better way to find where life happens.</h2></div><p>From the first search to the first viewing, we believe finding a home should feel clear and considered. Explore sample listings, compare useful details and send an enquiry when something feels right.</p></section>
+<section class="contact" id="contact"><div><div class="kicker">Let's talk about home</div><h2 class="section-title">Your next chapter starts here.</h2><p>Tell us a little about the place you're looking for. This demo enquiry form shows a confirmation only; it does not send or store personal details.</p></div><form class="form" id="inquiry"><div class="field"><label for="name">Your name</label><input id="name" required placeholder="Full name"></div><div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div><div class="field full"><label for="interest">I'm interested in</label><select id="interest"><option>Buying a property</option><option>Renting a property</option><option>Listing a property</option><option>General enquiry</option></select></div><div class="field full"><label for="message">Message</label><textarea id="message" placeholder="Tell us about your preferred location or property..."></textarea></div><button type="submit">Send Enquiry</button><div class="notice" id="notice" role="status">Thank you. This is a demo confirmation; no details were sent or stored.</div></form></section></main>
+<footer><div class="shell foot"><div><div class="logo">THom<span>IN</span></div><small>Find Your Place. Feel at Home.</small></div><div class="footlinks"><a href="#home">Home</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></div><small>© 2026 THomIN · Demo project</small></div></footer>
+<script>
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const loc=document.getElementById('location').value.trim().toLowerCase(),name=document.getElementById('property').value.trim().toLowerCase(),budget=document.getElementById('budget').value;let count=0;document.querySelectorAll('.card').forEach(card=>{const ok=(!loc||card.dataset.location.includes(loc))&&(!name||card.dataset.name.includes(name))&&(budget==='any'||Number(card.dataset.price)<=Number(budget));card.style.display=ok?'':'none';if(ok)count++});document.getElementById('resultCount').textContent=count+' demo propert'+(count===1?'y':'ies')+' found';document.getElementById('empty').style.display=count?'none':'block';document.getElementById('properties').scrollIntoView({behavior:'smooth'})});
+document.getElementById('inquiry').addEventListener('submit',e=>{e.preventDefault();document.getElementById('notice').style.display='block';e.target.reset()});
+</script></body></html>
