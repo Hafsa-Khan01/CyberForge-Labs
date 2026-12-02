@@ -1,102 +1,63 @@
 # Task 02 — Automatic Deploys and Backups
 
 **Prepared by:** Hafsa Khan  
-**Project:** Booking Desk  
+**Projects:** Booking Desk (deployment and database backup); THomIN (uptime monitoring)  
 **NEXLEVR Cloud Security Internship — Advanced Quest 2**
 
 ## Objective
 
-Set up a GitHub-based deployment pipeline, scheduled database backups and uptime notifications for a live website. The existing Booking Desk application is used as the deployment target.
+Document the automated deployment workflow, scheduled database backups and website availability monitoring used across the demonstration projects. Booking Desk is the deployment and database-backup target. THomIN is monitored separately.
 
-**Live site:** https://hafsa-khan01.github.io/CyberForge-Labs/
+## 1. Automatic deployment — Booking Desk
 
-## 1. Automatic deployment
-
-The repository already contains a GitHub Actions workflow at `.github/workflows/deploy-booking-desk.yml`.
+The repository contains the [Booking Desk GitHub Actions workflow](../../../../.github/workflows/deploy-booking-desk.yml).
 
 - Trigger: push to `main` when files under `Nexlevr/Cloud-Security/Intermediate/Task-03/` or the workflow itself change.
 - Manual trigger: `workflow_dispatch`.
-- Build job: checks out the repository, reads the `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository secrets, generates the deployment-time `config.js`, and packages the site.
-- Deploy job: publishes the artifact to GitHub Pages.
-- Permissions are limited to repository contents read, Pages write and OIDC token access.
-- Concurrency prevents overlapping Pages deployments.
+- The workflow reads `SUPABASE_URL` and `SUPABASE_ANON_KEY` from repository secrets, generates deployment-time configuration and publishes the site to GitHub Pages.
+- The workflow is configured. A successful run screenshot is still required in the evidence folder.
 
-This workflow is already present in the repository. A fresh push and a successful Actions run should be captured as evidence for this task.
+## 2. Scheduled database backups — Booking Desk
 
-## 2. Scheduled database backups
+The [Supabase backup workflow](../../../../.github/workflows/supabase-backup.yml) is configured to run daily at 02:00 UTC and can also be started manually.
 
-A scheduled GitHub Actions workflow is provided at `.github/workflows/supabase-backup.yml`.
+- Database export: PostgreSQL `pg_dump` custom format.
+- Output: timestamped `.dump` file uploaded as a GitHub Actions artifact.
+- Artifact retention: 30 days.
+- Required secret: `SUPABASE_DB_URL`. The connection URI remains in GitHub Actions secrets and is not committed.
 
-- Schedule: daily at 02:00 UTC.
-- Manual trigger: `workflow_dispatch`.
-- Database export: PostgreSQL `pg_dump` custom-format backup.
-- Output: a timestamped `.dump` file uploaded as a GitHub Actions artifact.
-- Retention: 30 days.
-- Required repository secret: `SUPABASE_DB_URL`, containing the PostgreSQL connection URI for the Booking Desk Supabase database.
+A manual workflow run completed successfully on 2 December 2026. GitHub Actions generated the artifact `supabase-database-backup-46943849327` (56.9 KB). This verifies that the workflow produced an artifact. A separate restore test is still required before claiming recoverability.
 
-The workflow deliberately fails if the secret is missing or the backup file is empty. Do not put the connection URI, database password or service-role key in source code.
+## 3. Uptime monitoring — THomIN
 
-**Configuration still required:** add `SUPABASE_DB_URL` under GitHub repository Settings → Secrets and variables → Actions → New repository secret. Use the database connection URI from the Supabase project dashboard. Prefer the session pooler connection if the direct connection is not reachable from GitHub-hosted runners. Protect the password and keep the secret private.
+UptimeRobot monitors the THomIN demo site:
 
-**Validation:** run the workflow manually once from GitHub Actions. Confirm the run succeeds and an artifact containing a non-empty `.dump` file is available. Until this test passes, the scheduled backup is configured in code but is not yet verified as operational.
+[https://hafsa-khan01.github.io/THomIN/](https://hafsa-khan01.github.io/THomIN/)
 
-### Restore procedure
+- Monitor type: HTTP(s).
+- Check interval: every 5 minutes.
+- Dashboard showed the monitor as Up.
+- An UptimeRobot UP/resolved notification was received by email on 3 December 2026.
 
-Download the required artifact from the workflow run, keep it in a secure location and restore it to a compatible PostgreSQL database using:
+This monitor is for THomIN, not Booking Desk. The email evidence confirms delivery of the UP/resolved notification; it does not demonstrate a DOWN incident.
 
-```bash
-pg_restore --clean --if-exists --no-owner --no-privileges \
-  --dbname="$RESTORE_DATABASE_URL" supabase-backup.dump
-```
+## 4. Restore and security considerations
 
-Review the target database and obtain approval before using `--clean`, because it replaces existing objects. Test restoration in a separate database first. Store `RESTORE_DATABASE_URL` securely and never commit it.
+- Keep database credentials and API keys in GitHub Actions secrets.
+- Download backup artifacts to a secure location when longer retention is required.
+- Test restoration in a separate PostgreSQL database before relying on a backup for recovery.
+- Review the target database and obtain approval before using `pg_restore --clean`, because it replaces existing objects.
+- Use test data only in this demonstration application.
 
-## 3. Uptime monitoring and alert
+## 5. Evidence
 
-Use UptimeRobot to monitor the public Booking Desk URL:
+Screenshots are stored in [Task 02 Evidence](Evidence/README.md).
 
-`https://hafsa-khan01.github.io/CyberForge-Labs/`
+- Successful deployment run — still to be captured.
+- Successful Supabase backup workflow run — captured.
+- Backup artifact details — still to be captured as a separate screenshot.
+- THomIN UptimeRobot monitor dashboard — captured.
+- THomIN UP/resolved email notification — captured.
+- UptimeRobot setup screens — included as supporting evidence.
 
-Configuration:
-
-1. Create or sign in to an UptimeRobot account.
-2. Add a new **HTTP(s)** monitor.
-3. Set the URL to the live site above.
-4. Choose a suitable check interval available on the account.
-5. Add an email alert contact and confirm the verification email.
-6. Save the monitor and confirm its status is **Up**.
-7. Capture the monitor status and alert-contact configuration as evidence. Do not expose private contact details in public screenshots.
-
-The monitor must be created and verified in the UptimeRobot account; this repository cannot create an external account or verify an email contact on the user's behalf.
-
-## 4. Security and reliability
-
-- GitHub Actions secrets are used for credentials; secrets are not written into the repository.
-- The backup workflow has read-only repository permission.
-- Backup artifacts are retained for 30 days; download important recovery points to a separately controlled location if longer retention is required.
-- A backup is not considered reliable until a restore test has succeeded.
-- Uptime alerts detect availability failures; they do not replace application logs, database monitoring or incident response.
-- The Booking Desk is a demonstration application. Use test data only.
-
-## 5. Evidence checklist
-
-Capture genuine screenshots of:
-
-1. GitHub Actions deployment run showing a successful run.
-2. A new commit/push triggering the deployment workflow.
-3. GitHub Actions backup run showing success.
-4. The generated backup artifact and its file size.
-5. UptimeRobot monitor showing the site as Up.
-6. UptimeRobot alert contact verified (hide personal information).
-
-## 6. Current implementation record
-
-| Component | Implementation | Verification |
-|---|---|---|
-| Automatic deployment | Existing GitHub Actions Pages workflow | Capture a fresh successful push-triggered run |
-| Scheduled backup | Daily GitHub Actions workflow added | Add `SUPABASE_DB_URL` and run manually |
-| Backup artifact | 30-day Actions artifact retention | Confirm artifact exists and is non-empty |
-| Uptime alert | UptimeRobot HTTP(s) monitor procedure | Create monitor, verify contact and capture Up status |
-| Restore | PostgreSQL `pg_restore` procedure documented | Perform a test restore in a separate database |
-
-Do not mark the task cleared until the backup workflow has produced a valid artifact and the uptime monitor and alert contact have been verified.
+The evidence README lists the exact filenames. Never include passwords, database connection strings, API keys or other secrets in screenshots.
