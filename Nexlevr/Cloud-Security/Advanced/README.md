@@ -13,4 +13,13 @@ The recommended managed-cloud setup is estimated at approximately **USD 45.93/mo
 
 ## Quest 2 — Automatic Deploys and Backups
 
-The THomIN demo website will be used to demonstrate Git-based automatic deployment, scheduled backups and uptime monitoring. Implementation and evidence will be documented here once each service is configured and tested.
+Quest 2 documents three related components while keeping their project roles distinct:
+
+- **Booking Desk:** GitHub Actions deployment to GitHub Pages.
+- **Booking Desk:** scheduled Supabase PostgreSQL backups with a successful manual workflow run and generated artifact.
+- **THomIN:** UptimeRobot HTTP(s) monitoring, currently reporting Up, with an UP/resolved email notification received.
+
+**Task 02 report:** [Automatic Deploys and Backups](Task-02/Task-02-Automatic-Deploys-and-Backups.md)  
+**Evidence:** [Task 02 Evidence Folder](Task-02/Evidence/README.md)
+
+The successful deployment-run screenshot and a separate backup-artifact screenshot remain to be added to the evidence folder.
