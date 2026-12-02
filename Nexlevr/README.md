@@ -13,3 +13,9 @@ Tasks 01–03.
 Tasks 01–03.
 
 **README:** [Intermediate Track](Cloud-Security/Intermediate/README.md)
+
+## Advanced
+
+Tasks 01–02.
+
+**README:** [Advanced Track](Cloud-Security/Advanced/README.md)
