@@ -1,0 +1,51 @@
+name: Scheduled Supabase Database Backup
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Create database backup
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Missing SUPABASE_DB_URL repository secret."
+            exit 1
+          fi
+
+          mkdir -p backups
+          BACKUP_FILE="supabase-backup-$(date -u +%Y-%m-%dT%H-%M-%SZ).dump"
+          pg_dump "$DATABASE_URL" \
+            --format=custom \
+            --no-owner \
+            --no-privileges \
+            --file="backups/$BACKUP_FILE"
+
+          test -s "backups/$BACKUP_FILE"
+          echo "Created $BACKUP_FILE"
+          ls -lh "backups/$BACKUP_FILE"
+
+      - name: Upload encrypted-in-transit backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-database-backup-${{ github.run_id }}
+          path: backups/*.dump
+          if-no-files-found: error
+          retention-days: 30
