@@ -1,9 +1,0 @@
-Payload | Vulnerability | DVWA Level | Result
-[exact input from completed lab] | SQL Injection | [recorded level] | Completed; exact observed output not transcribed
-[exact input from completed lab] | Reflected XSS | [recorded level] | Completed; exact observed output not transcribed
-[exact input from completed lab] | Stored XSS | [recorded level] | Completed; exact observed output not transcribed
-[exact input from completed lab] | Command Injection | [recorded level] | Completed; exact observed output not transcribed
-[exact input from completed lab] | File Upload | [recorded level] | Completed; exact observed output not transcribed
-[exact input from completed lab] | Brute Force | [recorded level] | Completed; exact observed output not transcribed
-
-Note: Practical completion was confirmed by the author. Replace the record prompts with the exact payloads and observed results from the original lab notes before treating this file as a detailed test log.
