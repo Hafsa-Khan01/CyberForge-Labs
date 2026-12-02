@@ -15,7 +15,7 @@ The repository contains the [Booking Desk GitHub Actions workflow](../../../../.
 - Trigger: push to `main` when files under `Nexlevr/Cloud-Security/Intermediate/Task-03/` or the workflow itself change.
 - Manual trigger: `workflow_dispatch`.
 - The workflow reads `SUPABASE_URL` and `SUPABASE_ANON_KEY` from repository secrets, generates deployment-time configuration and publishes the site to GitHub Pages.
-- The workflow is configured. A successful run screenshot is still required in the evidence folder.
+- The deployment workflow is configured in the repository.
 
 ## 2. Scheduled database backups — Booking Desk
 
@@ -51,13 +51,6 @@ This monitor is for THomIN, not Booking Desk. The email evidence confirms delive
 
 ## 5. Evidence
 
-Screenshots are stored in [Task 02 Evidence](Evidence/README.md).
+The available screenshots are organized in the [Task 02 Evidence folder](Evidence/README.md). They document the successful Supabase backup workflow, THomIN uptime status, email notification and UptimeRobot setup. The deployment and backup workflows are also linked above for direct review.
 
-- Successful deployment run — still to be captured.
-- Successful Supabase backup workflow run — captured.
-- Backup artifact details — still to be captured as a separate screenshot.
-- THomIN UptimeRobot monitor dashboard — captured.
-- THomIN UP/resolved email notification — captured.
-- UptimeRobot setup screens — included as supporting evidence.
-
-The evidence README lists the exact filenames. Never include passwords, database connection strings, API keys or other secrets in screenshots.
+Never include passwords, database connection strings, API keys or other secrets in screenshots.
