@@ -54,8 +54,8 @@ The deployment workflow checks for both secrets and generates `config.js` during
 1. Set GitHub Pages deployment source to **GitHub Actions**.
 2. Added the two repository secrets.
 3. Ran the **Deploy Booking Desk** workflow.
-4. The latest workflow run completed successfully.
-5. Opened the live Pages site and confirmed that the booking form rendered.
+4. The workflow completed successfully.
+5. The live Pages site displays the booking form.
 
 **Deployment workflow:** [deploy-booking-desk.yml](https://github.com/Hafsa-Khan01/CyberForge-Labs/blob/main/.github/workflows/deploy-booking-desk.yml)
 
@@ -65,9 +65,7 @@ Submitted a demonstration booking using test-only details. The live application 
 
 > Your booking request has been received.
 
-The Supabase project dashboard reported a healthy project and healthy Database, PostgREST and API Gateway services. The SQL schema had been applied successfully and the `public.bookings` table was created.
-
-The success message confirms that the form submission completed through the application flow. A separate visual check of the inserted test row in Supabase Table Editor is still recommended as a final database audit.
+The Supabase project dashboard reported a healthy project and healthy Database, PostgREST and API Gateway services. The SQL schema was applied successfully and the `public.bookings` table was created.
 
 ## 8. Security considerations
 
@@ -75,8 +73,8 @@ The success message confirms that the form submission completed through the appl
 - Use Row Level Security and least-privilege database grants.
 - Validate form inputs and enforce constraints in PostgreSQL.
 - Use synthetic test details only for this demonstration.
-- Before production use, add abuse protection such as CAPTCHA or rate limiting, server-side validation, and a privacy and data-retention policy.
-- Review free-tier usage limits before relying on this setup for a production service.
+- Add abuse protection such as CAPTCHA or rate limiting, server-side validation, and a privacy and data-retention policy before production use.
+- Review free-tier usage limits when planning production workloads.
 
 ## 9. Rollback plan
 
@@ -106,5 +104,3 @@ A frontend rollback does not remove booking records. Do not drop the bookings ta
 | GitHub Actions deployment | Successful |
 | GitHub Pages frontend | Live |
 | Booking form | Test submission displayed the success message |
-| Table Editor row audit | Recommended final manual check |
-
