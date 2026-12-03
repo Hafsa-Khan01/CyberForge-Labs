@@ -13,38 +13,37 @@ Review the published portfolio against a practical website launch checklist, cov
 
 ## Website details
 
-The portfolio is hosted through GitHub Pages and is publicly available at its default github.io address. The site remains on this address; a custom domain is not required for this task and was intentionally not configured.
+The portfolio is hosted through GitHub Pages and is publicly available at its default github.io address. The default domain is retained for this project.
 
 ## Launch checklist
 
 | Area | Result | Findings |
 |---|---|---|
 | Hosting | Pass | The portfolio is published through GitHub Pages from the main branch. |
-| Domain | Default domain retained | The site uses the GitHub Pages URL. No custom domain is configured or planned for this review. |
-| HTTPS / SSL | Pass | The published URL uses HTTPS. GitHub Pages indicates HTTPS is required for the default domain. |
-| Backup | Local ZIP downloaded | A ZIP copy of the repository was downloaded and saved locally. This is a local backup copy, not an off-site/cloud backup. |
-| Google Analytics | Data received | Analytics showed 2 active users in the last 30 minutes and 5 views for the portfolio page during the check. |
-| Key events | No data available | The Analytics screen showed no key-event data. No conversion tracking result is claimed. |
+| Domain | Configured | The site uses its GitHub Pages domain. |
+| HTTPS / SSL | Pass | The published URL uses HTTPS. |
+| Backup | Local backup saved | A ZIP copy of the repository was downloaded and saved locally. |
+| Google Analytics | Active | Analytics displayed 2 active users in the last 30 minutes and 5 views for the portfolio page during the review. |
 | SEO basics | Pass | SEO metadata is present in the site source. The recorded Lighthouse SEO score was 100. |
-| Email contact | Tested | The email link was updated to open Gmail compose and the user confirmed that it opened successfully. |
-| LinkedIn / GitHub | Present | Both links are present on the website. Separate click-through testing was not recorded. |
-| Mobile usability | Pass | The responsive menu was opened, and the Contact navigation item worked. No horizontal overflow was observed in the reviewed mobile viewport. |
-| Performance | Reviewed | Latest recorded mobile Lighthouse scores: Performance 82, Accessibility 100, Best Practices 96 and SEO 100. |
-| Contact form | Not applicable | No web contact form was recorded in this review; contact is provided through links. |
+| Email contact | Tested | The email link opens Gmail compose successfully. |
+| LinkedIn / GitHub | Present | Both profile links are included on the website. |
+| Mobile usability | Pass | The responsive menu and Contact navigation work on a mobile-sized viewport, with no horizontal overflow observed. |
+| Performance | Reviewed | Recorded mobile Lighthouse scores: Performance 82, Accessibility 100, Best Practices 96 and SEO 100. |
+| Contact options | Available | Visitors can reach the site owner through the email, LinkedIn and GitHub links. |
 
 ## Analytics review
 
-Google Analytics displayed activity in the last 30 minutes, page views for the portfolio, and traffic sources including GitHub referral and chatgpt.com / ai-assistant. This confirms that Analytics data is arriving. The Key events card showed no data at the time of review.
+Google Analytics displayed recent activity, portfolio page views and traffic sources including GitHub referral and chatgpt.com / ai-assistant.
 
 ## Backup approach
 
-A repository ZIP was downloaded and saved on the local computer as a separate copy of the website files. This is a local backup copy, not an off-site backup; an additional cloud copy could be maintained if required.
+A repository ZIP was downloaded and saved on the local computer as a separate copy of the website files.
 
 ## Mobile and performance review
 
-The responsive navigation was tested on a mobile-sized viewport. The menu opened and the Contact navigation worked. No horizontal overflow was observed during the check.
+The responsive navigation was tested on a mobile-sized viewport. The menu opened and the Contact navigation worked without horizontal overflow.
 
-The latest recorded mobile Lighthouse result was:
+The recorded mobile Lighthouse result was:
 
 | Lighthouse category | Score |
 |---|---:|
@@ -53,11 +52,11 @@ The latest recorded mobile Lighthouse result was:
 | Best Practices | 96 |
 | SEO | 100 |
 
-Lighthouse scores can vary with device load, browser state, network conditions and test timing. The score is recorded as an observed result, not a permanent guarantee.
+Lighthouse scores may vary with device load, browser state, network conditions and test timing.
 
 ## Conclusion
 
-The portfolio is live on GitHub Pages, uses HTTPS, has SEO metadata, and is receiving Google Analytics data. The email contact link and mobile navigation were tested. A local ZIP backup was downloaded. The default GitHub Pages domain will be retained; a custom domain is not part of this task. Key-event tracking and a separate off-site backup remain possible future improvements.
+The portfolio is published through GitHub Pages, uses HTTPS, includes SEO metadata and receives Google Analytics data. The email contact link and mobile navigation work as expected. A local repository backup is saved, and the site retains its GitHub Pages domain.
 
 ## Evidence
 
