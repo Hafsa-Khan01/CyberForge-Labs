@@ -208,8 +208,8 @@ Performance improved by 57 points. FCP decreased by 1.2 seconds, LCP by 4.2 seco
 
 ## Lighthouse evidence
 
-- [Before optimisation screenshots](Evidence/Before/)
-- [After optimisation screenshots](Evidence/After/)
+- [Before optimisation screenshots](Evidence/Before)
+- [After optimisation screenshots](Evidence/After)
 
 ## Conclusion
 
