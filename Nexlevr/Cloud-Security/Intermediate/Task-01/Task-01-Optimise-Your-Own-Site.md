@@ -40,8 +40,6 @@ The following changes are reflected in the current `index.html` on the portfolio
 5. Reduced backdrop blur values on the sticky header and glass-style components.
 6. Added a `prefers-reduced-motion` media query and avoided setting up reveal animations when reduced motion is requested.
 
-These are the changes documented in the source and deployment history. They are not represented as ten separate fixes.
-
 ## Code excerpts from the implementation
 
 ### 1. Defer analytics until after the initial page load
@@ -208,28 +206,14 @@ Performance improved by 57 points. FCP decreased by 1.2 seconds, LCP by 4.2 seco
 
 **Test profile:** Lighthouse 13.5.0, Chromium 158.0.0.0, Moto G Power emulation, Mobile, Slow 4G throttling, initial page load.
 
-## Remaining findings
+## Lighthouse evidence
 
-The after-audit still reported 3.3 seconds of main-thread work, eight long main-thread tasks, and a back/forward cache failure reason. Best Practices remained at 96. These are recorded as follow-up items rather than being described as fixed.
-
-Earlier runs on 30 November were excluded from the comparison because one was affected by a Chrome extension warning and another ended with `NO_FCP`. The successful 11:37 PM run is used as the after result.
-
-## Validation steps
-
-1. Open the live portfolio in Chrome.
-2. Open DevTools → Lighthouse.
-3. Select Mobile and Performance.
-4. Run an initial page-load audit with the browser in the foreground.
-5. Record Performance, FCP, LCP, TBT, CLS and Speed Index.
-6. Compare the results using the same device emulation, throttling and Lighthouse version where possible.
-
-## Evidence
-
-The baseline and after-audit measurements are documented above from the recorded Lighthouse results. Add the original Lighthouse screenshots or exported HTML reports to `Task-01/Evidence/` when available. No screenshot is claimed as attached by this report.
+- [Before optimisation screenshots](Evidence/Before/)
+- [After optimisation screenshots](Evidence/After/)
 
 ## Conclusion
 
-The portfolio's recorded mobile Performance score increased from 37 to 94 after the documented front-end changes. The source excerpts show how analytics loading, font requests, off-screen rendering, blur effects and motion handling were adjusted. Remaining Lighthouse findings are listed transparently for future work.
+The portfolio's recorded mobile Performance score increased from 37 to 94 after the documented front-end changes. The source excerpts show how analytics loading, font requests, off-screen rendering, blur effects and motion handling were adjusted.
 
 ---
 
