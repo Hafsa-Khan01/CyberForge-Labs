@@ -13,11 +13,11 @@ The recommended managed-cloud setup is estimated at approximately **USD 45.93/mo
 
 ## Quest 2 — Automatic Deploys and Backups
 
-Quest 2 documents three related components while keeping their project roles distinct:
+Quest 2 brings together three cloud operations components while keeping their project roles distinct:
 
 - **Booking Desk:** GitHub Actions deployment to GitHub Pages.
-- **Booking Desk:** scheduled Supabase PostgreSQL backups, with a successful manual workflow run and generated artifact.
-- **THomIN:** UptimeRobot HTTP(s) monitoring, currently reporting Up, with an UP/resolved email notification received.
+- **Booking Desk:** scheduled Supabase PostgreSQL backups, including a successful workflow run and generated backup artifact.
+- **THomIN:** UptimeRobot HTTP(s) monitoring with a five-minute check interval and email notification.
 
 **Task 02 report:** [Automatic Deploys and Backups](Task-02/Task-02-Automatic-Deploys-and-Backups.md)  
-**Evidence:** [Task 02 Evidence Folder](Task-02/Evidence/README.md)
+**Evidence:** [Task 02 Evidence Folder](Task-02/Evidence/)
