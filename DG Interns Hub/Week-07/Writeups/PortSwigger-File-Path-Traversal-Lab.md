@@ -1,7 +1,7 @@
 # PortSwigger — File Path Traversal Lab
 
 **Training URL:** https://portswigger.net/web-security/file-path-traversal  
-**Status:** Complete in the official Academy environment before recording a solved result.
+**Status:** Completed by learner; add exact lab title, observed result, and genuine evidence reference.
 
 ## Objective
 Understand how unsafe file-path handling can allow an application to access files outside an intended directory.
