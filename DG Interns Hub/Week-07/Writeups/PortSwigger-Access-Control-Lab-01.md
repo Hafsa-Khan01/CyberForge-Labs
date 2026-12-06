@@ -1,7 +1,7 @@
 # PortSwigger — Access Control Lab 01
 
 **Training URL:** https://portswigger.net/web-security/access-control  
-**Status:** Complete this lab in the official Academy environment before recording a solved result.
+**Status:** Completed by learner; add exact lab title, observed result, and genuine evidence reference.
 
 ## Objective
 Understand how access-control decisions should be enforced by the server, not trusted to client-side interface restrictions.
