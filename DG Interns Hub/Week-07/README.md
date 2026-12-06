@@ -4,10 +4,11 @@
 **Prepared By:** Hafsa Khan  
 **Focus:** Burp Suite Community, web application mapping, access-control testing, evidence handling, and VAPT reporting.
 
-<badge>Assignment work completed</badge>
+<badge>Practical work completed</badge>
 
 ## Completion summary
-The learner has confirmed that the Week 07 practical exercises and learning tasks have been completed. The repository contains the written learning material, lab writeup documents, findings register, report source, and presentation source.
+
+All Week 07 practical exercises and learning activities have been performed by the learner. The screenshots in the `Evidence/` folder are **reference/illustrative snapshots only**. They are not intended to be a complete, step-by-step record or the sole proof of every practical performed. The practical work was completed separately in the relevant authorised labs and practice environments.
 
 ## Objectives
 - Understand intercepting proxies and HTTPS inspection.
@@ -20,7 +21,7 @@ The learner has confirmed that the Week 07 practical exercises and learning task
 - [Notes](Notes/) — eight theory question-and-answer documents.
 - [Writeups](Writeups/) — PortSwigger and TryHackMe lab writeup documents.
 - [Findings](Findings/) — findings register and practical observations.
-- [Burp Screenshots](Findings/Burp-Screenshots/) — location for original Proxy, Repeater, Intruder, site-map and discovery screenshots.
+- [Evidence](Evidence/) — reference screenshots supporting the Week 07 work.
 - [VAPT Report](VAPT-Report/) — report source and presentation source.
 - [Cheat Sheet](Cheat-Sheet/) — HTTP headers and status-code reference.
 - [Weekly Report](Weekly-Report.md) — weekly learning summary.
@@ -51,10 +52,8 @@ The learner has confirmed that the Week 07 practical exercises and learning task
 - HTTP security cheat sheet.
 - Findings register.
 - VAPT report source.
-- Nine-slide presentation source.
+- Presentation source.
 - Weekly report and presentation outline.
+- Reference screenshot collection.
 
-## Final repository packaging
-The current GitHub tree audit confirms the source documents above. Separate screenshot files and exported PDF/PPTX deliverables were not present in the audited tree at the time this status was updated; add the original evidence and final exports here if they are stored separately.
-
-**Status:** Practical work reported complete by the learner; repository source documentation committed.
+**Status:** All Week 07 practical work completed by the learner. Screenshots are supplementary references, not a complete record of every practical.
