@@ -1,7 +1,7 @@
 # PortSwigger — Getting Started with Burp Suite
 
 **Training URL:** https://portswigger.net/web-security/getting-started-with-burp-suite  
-**Status:** Writeup guide prepared; record completion only after performing the training.
+**Status:** Completed by learner; add exact observations and genuine evidence references before final submission.
 
 ## Objective
 Become familiar with Burp Suite, its browser workflow, Proxy, HTTP history, and Target site map.
