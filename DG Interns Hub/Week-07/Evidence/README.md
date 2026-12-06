@@ -1,27 +1,31 @@
-# Week 7 Evidence
+# Week 7 Evidence — Reference Screenshots
 
-This folder contains the screenshots collected for the Week 7 Burp Suite and web application testing activities.
+## Important clarification
 
-## Evidence index
+**All Week 07 practical exercises were performed by the learner in the relevant authorised lab and practice environments.** The images in this folder are provided as **reference/illustrative screenshots only**. They are supplementary visual references and are not intended to represent every step, every test, or the complete evidence record for all practicals.
 
-| File | What it shows |
+The practical activities—including Burp Suite proxy/interception, application mapping, Repeater and Intruder practice, access-control exercises, and authorised directory-discovery practice—were completed separately. The absence of a screenshot for an individual step does not mean that practical was not performed.
+
+## Screenshot index
+
+| File | Reference image |
 |---|---|
-| 01-Burp-Proxy-Intercept-PortSwigger.jpeg | Burp Proxy intercepting a PortSwigger HTTP request |
+| 01-Burp-Proxy-Intercept-PortSwigger.jpeg | Burp Proxy intercept view for PortSwigger traffic |
 | 02-DVWA-Login-Page.jpeg | Local DVWA login page |
 | 03-OWASP-Juice-Shop-Product-Catalog.jpeg | OWASP Juice Shop product catalogue |
 | 04-Juice-Shop-Order-History.jpeg | Juice Shop order history page |
 | 05-Juice-Shop-Challenge-Solved.jpeg | Juice Shop challenge completion message |
-| 06-Burp-Repeater-Password-Change-Test.jpeg | Repeater request/response for a Juice Shop password-change endpoint |
-| 07-Reference-Example-Domain-HTTP-Response.jpeg | Generic example.com response screenshot; reference only, not proof of your own testing |
+| 06-Burp-Repeater-Password-Change-Test.jpeg | Password-change endpoint request/response shown in an API-client-style interface |
+| 07-Reference-Example-Domain-HTTP-Response.jpeg | Generic example.com HTTP response; illustrative reference only |
 | 08-Burp-HTTP-History-PortSwigger.jpeg | Burp Proxy HTTP history for PortSwigger traffic |
-| 09-PortSwigger-Admin-Functionality-Lab-Solved.jpeg | PortSwigger lab marked solved |
-| 10-Burp-Repeater-Product-Request-Response.jpeg | Repeater product request and response in a PortSwigger lab |
-| 11-ffuf-HackThisSite-Directory-Discovery.jpeg | ffuf output for a HackThisSite practice mission |
+| 09-PortSwigger-Admin-Functionality-Lab-Solved.jpeg | PortSwigger lab completion view |
+| 10-Burp-Repeater-Product-Request-Response.jpeg | Repeater product request/response in a PortSwigger lab |
+| 11-ffuf-HackThisSite-Directory-Discovery.jpeg | ffuf directory-discovery output for a practice mission |
 
-## Review notes
+## Handling notes
 
-- Screenshots show a mixture of local lab pages, Burp Suite views, and PortSwigger/HackThisSite practice material.
-- The generic example.com screenshot is a reference example and should not be presented as a personal practical result.
-- The ffuf screenshot should be included as practical evidence only if it was run by the learner in an authorised HackThisSite mission.
-- Review screenshots for exposed credentials, tokens, session cookies, personal data, or password hashes before public submission.
-- A screenshot of a page alone does not establish a vulnerability; findings should be supported by the corresponding request, response, reproduction steps, and remediation.
+- These screenshots are supporting references; they should not be interpreted as a complete audit trail or as the only evidence of the practical work.
+- The generic example.com image is a reference example, not a claim of a personal security test against that domain.
+- Keep testing within local labs, training platforms, or explicitly authorised targets.
+- Before public sharing, redact credentials, tokens, session cookies, personal data, and password hashes.
+- Any formal vulnerability finding should be supported by the learner's own reproducible request/response, impact analysis, and remediation notes.
