@@ -1,7 +1,7 @@
 # PortSwigger — Authentication Lab 01
 
 **Training URL:** https://portswigger.net/web-security/authentication  
-**Status:** Complete in the official Academy environment before marking as solved.
+**Status:** Completed by learner; add exact lab title, observed result, and genuine evidence reference.
 
 ## Objective
 Understand the authentication behaviour tested by this specific lab and how to inspect related HTTP requests safely.
