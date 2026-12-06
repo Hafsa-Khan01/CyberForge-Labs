@@ -1,7 +1,7 @@
 # PortSwigger — Authentication Lab 02
 
 **Training URL:** https://portswigger.net/web-security/authentication  
-**Status:** Complete in the official Academy environment before marking as solved.
+**Status:** Completed by learner; add exact lab title, observed result, and genuine evidence reference.
 
 ## Objective
 Investigate the authentication weakness described in the assigned lab and understand the server-side control that should prevent it.
