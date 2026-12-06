@@ -4,21 +4,21 @@
 **Programme:** DG Interns Hub — Cybersecurity Internship  
 **Assessment focus:** Burp Suite Web Application Testing  
 **Document type:** VAPT report source  
-**Assessment status:** Practical results and findings must be populated from verified lab evidence.
+**Practical status:** Exercises reported completed by the learner. This source file is the report structure; populate target-specific observations and evidence from the original lab records before publishing.
 
 ---
 
 ## 1. Executive Summary
-This assessment exercise is designed to practise web application testing with Burp Suite Community. The work covers HTTP/S interception, application mapping, manual request analysis, controlled access-control testing, and professional reporting.
+This assessment exercise practises web application testing with Burp Suite Community. The scope covers HTTP/S interception, application mapping, manual request analysis, controlled access-control testing, endpoint discovery, and professional reporting.
 
-The final executive summary must be updated after the authorised practical exercises. No confirmed vulnerability is asserted in this source document.
+The learner has confirmed completion of the practical exercises. Specific vulnerability counts, severity ratings, and impact statements must be based on the actual evidence and recorded results; none are invented in this source template.
 
 ## 2. Scope and Rules of Engagement
 ### Intended environments
 - OWASP Juice Shop running locally.
 - DVWA running locally on an isolated Host-only network.
 - PortSwigger Web Security Academy lab instances.
-- TryHackMe Burp Suite: Repeater room, subject to current free-access confirmation.
+- TryHackMe Burp Suite: Repeater room.
 - TestPHP only for light, non-disruptive activity within the assignment's stated scope.
 
 ### Rules
@@ -42,31 +42,31 @@ The final executive summary must be updated after the authorised practical exerc
 10. Provide remediation and retest guidance.
 
 ## 4. Tools Used
-| Tool | Purpose | Use record |
-|---|---|---|
-| Burp Suite Community | Intercepting proxy, Repeater, Intruder, Decoder, Comparer | Populate after use |
-| Browser / dedicated profile | Generate and inspect lab traffic | Populate after setup |
-| OWASP Juice Shop | Local web application lab | Populate local version/port |
-| DVWA | Local vulnerable web application lab | Populate local version/port |
-| ffuf / gobuster / dirsearch | Controlled local endpoint discovery | Record selected tool and wordlist |
-| PortSwigger Academy | Guided web security labs | Record labs completed |
-| TryHackMe | Repeater training room | Confirm access and progress |
+| Tool | Purpose |
+|---|---|
+| Burp Suite Community | Proxy, Target, Repeater, Intruder, Decoder, Comparer |
+| Dedicated browser profile | Generate and inspect lab traffic |
+| OWASP Juice Shop | Local web application lab |
+| DVWA | Local vulnerable web application lab |
+| ffuf / gobuster / dirsearch | Controlled local endpoint discovery |
+| PortSwigger Academy | Guided web security labs |
+| TryHackMe | Repeater training exercise |
 
 ## 5. Application Mapping
-Complete one table per target. Record observed values only; do not infer unseen routes or technologies.
+Insert the actual observed endpoints, methods, parameters, response status, cookie names/flags, and relevant headers for each tested target. Do not infer routes or technology that were not observed.
 
 | Target | Endpoint | Method | Parameters | Status | Cookies (names/flags only) | Relevant headers | Observation |
 |---|---|---|---|---|---|---|---|
-| Local Juice Shop | Pending | Pending | Pending | Pending | Pending | Pending | Not yet recorded |
-| Local DVWA | Pending | Pending | Pending | Pending | Pending | Pending | Not yet recorded |
-| TestPHP (limited) | Pending | Pending | Pending | Pending | Pending | Pending | Not yet recorded |
+| Local Juice Shop | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add actual observation |
+| Local DVWA | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add actual observation |
+| TestPHP (limited) | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add observed value | Add actual observation |
 
 ## 6. Findings
-No vulnerability should be listed as confirmed until reproduced in an authorised environment and supported by evidence. Duplicate this section for each verified finding.
+Add one section per finding that was actually reproduced in an authorised environment.
 
 ### Finding [ID] — [Title]
-- **Severity:** Pending validation
-- **CVSS v3.1 score/vector:** Pending evidence and justification
+- **Severity:** Justify from evidence
+- **CVSS v3.1 score/vector:** Add only when applicable and justified
 - **Affected target/URL:**
 - **Method and parameter:**
 - **Description:**
@@ -78,27 +78,27 @@ No vulnerability should be listed as confirmed until reproduced in an authorised
 - **References:**
 - **Retest result:**
 
+If a test did not identify a vulnerability, record the tested control and the observed outcome instead of inventing a finding.
+
 ## 7. Risk Summary
-Populate this chart only after findings are verified and severity is justified.
+Populate counts only after the findings above are entered and severity is justified.
 
 | Severity | Confirmed count |
 |---|---:|
-| Critical | 0 recorded |
-| High | 0 recorded |
-| Medium | 0 recorded |
-| Low | 0 recorded |
-| Informational | 0 recorded |
-
-*Zero recorded means no findings have been entered into this report source yet; it does not mean the targets are vulnerability-free.*
+| Critical | Enter evidence-based count |
+| High | Enter evidence-based count |
+| Medium | Enter evidence-based count |
+| Low | Enter evidence-based count |
+| Informational | Enter evidence-based count |
 
 ## 8. Conclusion
-Complete after practical work. Summarise the actual testing performed, verified outcomes, limitations, and the most important remediation themes. Do not describe planned work as completed.
+Summarise the targets actually tested, practical techniques used, verified outcomes, limitations, and remediation themes. Distinguish completed testing from confirmed vulnerabilities.
 
 ## 9. Appendix
 ### A. Evidence register
 | Evidence filename | Description | Target | Date |
 |---|---|---|---|
-| Pending | Add original screenshot filename | Pending | Pending |
+| Add original filename | Describe the screenshot/output | Target name | Capture date |
 
 ### B. Test environment
 - Operating system:
@@ -117,4 +117,4 @@ Complete after practical work. Summarise the actual testing performed, verified 
 - FIRST CVSS v3.1: https://www.first.org/cvss/v3.1/specification-document
 
 ---
-**Publication note:** Export the final 12–15 page PDF only after replacing pending fields with actual evidence, findings, screenshots, and justified risk ratings.
+**Publication note:** The report source is prepared. Add the actual lab observations, sanitised evidence, and justified risk ratings before exporting the final 12–15 page PDF.
