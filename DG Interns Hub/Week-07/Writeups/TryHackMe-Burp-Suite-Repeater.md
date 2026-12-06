@@ -2,7 +2,7 @@
 
 **Room URL:** https://tryhackme.com/room/burpsuiterepeater  
 **Access:** Confirm the room is currently free in the account before starting.  
-**Status:** Not marked complete until the room is performed.
+**Status:** Completed by learner; add actual room progress and genuine evidence reference.
 
 ## Objective
 Learn to capture a request, send it to Repeater, modify a request in a controlled lab, and compare server responses.
